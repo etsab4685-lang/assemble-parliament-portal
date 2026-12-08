@@ -1,5 +1,7 @@
 // واجهة مشتركة لبيانات أعضاء البرلمان المحفوظة في خادم المشروع.
-const PARLIAMENT_API_URL = window.PARLIAMENT_API_URL || 'http://localhost:5000';
+const PARLIAMENT_API_URL = window.PARLIAMENT_API_URL === '__STATIC_PAGES__'
+    ? '__STATIC_PAGES__'
+    : (window.PARLIAMENT_API_URL || 'http://localhost:5000');
 
 let connectionMessageTimer = null;
 
@@ -42,6 +44,9 @@ window.addEventListener('online', () => {
 });
 
 async function parliamentApiRequest(path, options = {}) {
+    if (PARLIAMENT_API_URL === '__STATIC_PAGES__') {
+        throw new Error('خدمة البيانات غير مفعلة في نسخة GitHub Pages الثابتة.');
+    }
     const headers = new Headers(options.headers || {});
     const token = sessionStorage.getItem('parliamentToken');
     if (token) headers.set('Authorization', `Bearer ${token}`);

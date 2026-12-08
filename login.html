@@ -156,11 +156,11 @@
     <script src="js/members-data.js"></script>
     <script>
         window.PARLIAMENT_API_URL = window.location.hostname.endsWith('.github.io')
-            ? ''
+            ? '__STATIC_PAGES__'
             : window.location.origin;
     </script>
-    <script src="js/config.js?v=5743aa3"></script>
-    <script src="js/members-api.js?v=3548737"></script>
+    <script src="js/config.js?v=eaffff4"></script>
+    <script src="js/members-api.js?v=eaffff4"></script>
     <script src="js/admin.js"></script>
     
     <script>
@@ -486,7 +486,7 @@
         faceStatus.innerText = 'وافق على استخدام الكاميرا، ثم اضغط «تشغيل الكاميرا».';
 
         async function checkVerificationServer() {
-            if (!PARLIAMENT_API_URL) {
+            if (PARLIAMENT_API_URL === '__STATIC_PAGES__') {
                 serverStatus.className = 'alert alert-warning py-2 small text-start';
                 serverStatus.innerText = 'خدمة التحقق الديناميكية غير مفعلة على نسخة GitHub Pages. تظهر واجهة العرض فقط.';
                 startFaceButton.disabled = true;
