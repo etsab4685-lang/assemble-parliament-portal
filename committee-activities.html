@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="تابع اختصاصات اللجان البرلمانية وأعضاءها واجتماعاتها وتقاريرها.">
+    <title>متابعة عمل اللجان - الجمعية الوطنية التشادية</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="committee-activities.css">
+</head>
+<body>
+    <a class="visually-hidden-focusable" href="#main-content">انتقل إلى المحتوى الرئيسي</a>
+    <div data-site-navigation></div>
+    <script src="js/site-nav.js"></script>
+
+    <header class="committee-hero">
+        <div class="container">
+            <p class="committee-eyebrow"><i class="fas fa-landmark" aria-hidden="true"></i> الجمعية الوطنية التشادية</p>
+            <h1>اللجان البرلمانية</h1>
+            <p>تعرّف على اختصاصات اللجان وأعضائها، وتابع اجتماعاتها وتقاريرها المنشورة.</p>
+            <a class="btn btn-light" href="#committee-activity-section">استكشف آخر المستجدات <i class="fas fa-arrow-down me-1" aria-hidden="true"></i></a>
+        </div>
+    </header>
+
+    <main id="main-content" class="committee-main">
+        <div class="container py-5">
+            <section class="committee-overview" aria-label="ملخص بيانات اللجان">
+                <article><span class="overview-icon"><i class="fas fa-sitemap" aria-hidden="true"></i></span><span class="overview-value" id="committee-total">—</span><span class="overview-label">لجان برلمانية</span></article>
+                <article><span class="overview-icon"><i class="fas fa-users" aria-hidden="true"></i></span><span class="overview-value" id="committee-member-total">—</span><span class="overview-label">عضوية في اللجان</span></article>
+                <article><span class="overview-icon"><i class="fas fa-calendar-check" aria-hidden="true"></i></span><span class="overview-value" id="committee-activity-total">—</span><span class="overview-label">اجتماعات وتقارير</span></article>
+            </section>
+
+            <section aria-labelledby="committees-heading" class="committee-section">
+                <div class="section-heading">
+                    <div><span class="section-kicker">الهيكل البرلماني</span><h2 id="committees-heading">اللجان واختصاصاتها</h2></div>
+                    <p>تعمل كل لجنة ضمن مجال تخصصها لدراسة القضايا ومشاريع القوانين.</p>
+                </div>
+                <div id="committee-list" class="row g-3" aria-live="polite"></div>
+            </section>
+
+            <section id="committee-activity-section" class="committee-section" aria-labelledby="activity-heading">
+                <div class="section-heading activity-heading">
+                    <div><span class="section-kicker">آخر المستجدات</span><h2 id="activity-heading">الاجتماعات والتقارير</h2></div>
+                    <div class="activity-filters">
+                        <label class="visually-hidden" for="committee-filter">تصفية حسب اللجنة</label>
+                        <select class="form-select" id="committee-filter">
+                            <option value="">جميع اللجان</option>
+                        </select>
+                        <label class="visually-hidden" for="activity-type-filter">تصفية حسب نوع النشاط</label>
+                        <select class="form-select" id="activity-type-filter">
+                            <option value="">كل الأنشطة</option>
+                            <option value="meeting">الاجتماعات</option>
+                            <option value="report">التقارير</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="committee-activities" class="activity-grid" aria-live="polite" aria-busy="true">
+                    <p class="text-muted">جارٍ تحميل أنشطة اللجان...</p>
+                </div>
+            </section>
+
+            <section id="committee-publish-section" class="publish-panel d-none" aria-labelledby="publish-heading">
+                <details>
+                    <summary><span><i class="fas fa-plus-circle" aria-hidden="true"></i> نشر اجتماع أو تقرير</span><span class="publish-hint">للمحررين والمسؤولين</span></summary>
+                    <div class="publish-content">
+                        <h2 id="publish-heading" class="h4">إضافة مستجد للجنة</h2>
+                        <div id="committee-publish-feedback" aria-live="polite"></div>
+                        <form id="committee-activity-form" class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label" for="activity-committee">اللجنة</label>
+                                <select class="form-select" id="activity-committee" required></select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label" for="activity-type">نوع المنشور</label>
+                                <select class="form-select" id="activity-type" required>
+                                    <option value="meeting">اجتماع</option>
+                                    <option value="report">تقرير</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label" for="activity-title">العنوان</label>
+                                <input class="form-control" id="activity-title" maxlength="255" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label" for="activity-date">التاريخ</label>
+                                <input class="form-control" id="activity-date" type="date" required>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label" for="activity-description">التفاصيل</label>
+                                <textarea class="form-control" id="activity-description" rows="3" maxlength="5000"></textarea>
+                            </div>
+                            <div class="col-md-8">
+                                <label class="form-label" for="activity-document-url">رابط الوثيقة (HTTPS، اختياري)</label>
+                                <input class="form-control" id="activity-document-url" type="url" maxlength="500" placeholder="https://...">
+                            </div>
+                            <div class="col-md-4 d-flex align-items-end">
+                                <button class="btn btn-primary w-100" type="submit">نشر</button>
+                            </div>
+                        </form>
+                    </div>
+                </details>
+            </section>
+        </div>
+    </main>
+
+    <footer class="text-center">
+        <div class="container"><p class="mb-0">جميع الحقوق محفوظة &copy; الجمعية الوطنية التشادية</p></div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/members-api.js"></script>
+    <script src="js/committees-data.js"></script>
+    <script src="js/committee-activities.js"></script>
+    <script src="js/i18n.js"></script>
+</body>
+</html>

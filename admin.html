@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - الجمعية الوطنية</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+    <div class="d-flex" id="wrapper">
+        <!-- القائمة الجانبية -->
+        <div class="bg-dark text-white" id="sidebar-wrapper">
+            <div class="sidebar-heading text-center py-4 primary-text fs-4 fw-bold text-uppercase border-bottom">
+                <i class="fas fa-user-shield me-2"></i>لوحة الإدارة
+            </div>
+            <div class="list-group list-group-flush my-3">
+                <a href="#wrapper" class="list-group-item list-group-item-action bg-transparent second-text active">
+                    <i class="fas fa-tachometer-alt me-2"></i>الرئيسية
+                </a>
+                <a href="#members-section" class="list-group-item list-group-item-action bg-transparent second-text fw-bold" id="sidebar-members">
+                    <i class="fas fa-users me-2"></i>إدارة الأعضاء
+                </a>
+                <a href="#news-section" class="list-group-item list-group-item-action bg-transparent second-text fw-bold" id="sidebar-news">
+                    <i class="fas fa-newspaper me-2"></i>إدارة الأخبار
+                </a>
+                <a href="#committees-section" class="list-group-item list-group-item-action bg-transparent second-text fw-bold" id="sidebar-committees">
+                    <i class="fas fa-sitemap me-2"></i>إدارة اللجان
+                </a>
+                <a href="#voting-section" class="list-group-item list-group-item-action bg-transparent second-text fw-bold" id="sidebar-voting">
+                    <i class="fas fa-poll me-2"></i>إدارة التصويت
+                </a>
+                <a href="#bills-section" class="list-group-item list-group-item-action bg-transparent second-text fw-bold" id="sidebar-bills">
+                    <i class="fas fa-file-signature me-2"></i>مشاريع القوانين
+                </a>
+                <a href="#sessions-section" class="list-group-item list-group-item-action bg-transparent second-text fw-bold" id="sidebar-sessions">
+                    <i class="fas fa-calendar-days me-2"></i>جدول الجلسات
+                </a>
+                <a href="#citizen-proposals-section" class="list-group-item list-group-item-action bg-transparent second-text fw-bold" id="sidebar-citizen-proposals">
+                    <i class="fas fa-comments me-2"></i>مقترحات المواطنين
+                </a>
+                <a href="#documents-section" class="list-group-item list-group-item-action bg-transparent second-text fw-bold" id="sidebar-documents">
+                    <i class="fas fa-book-open me-2"></i>مكتبة الوثائق
+                </a>
+                <a href="#public-polls-section" class="list-group-item list-group-item-action bg-transparent second-text fw-bold" id="sidebar-public-polls">
+                    <i class="fas fa-square-poll-vertical me-2"></i>استطلاعات الرأي
+                </a>
+                <a href="#improvement-suggestions-section" class="list-group-item list-group-item-action bg-transparent second-text fw-bold" id="sidebar-improvement-suggestions">
+                    <i class="fas fa-lightbulb me-2"></i>اقتراحات التحسين
+                </a>
+                <a href="#messages-section" class="list-group-item list-group-item-action bg-transparent second-text fw-bold" id="sidebar-messages">
+                    <i class="fas fa-envelope me-2"></i>الرسائل الواردة
+                </a>
+                <a href="#logs-section" class="list-group-item list-group-item-action bg-transparent second-text fw-bold d-none" id="sidebar-logs">
+                    <i class="fas fa-history me-2"></i>سجل العمليات
+                </a>
+                <a href="#user-requests-section" class="list-group-item list-group-item-action bg-transparent second-text fw-bold d-none" id="sidebar-user-requests">
+                    <i class="fas fa-paper-plane me-2"></i>طلباتي واستفساراتي
+                </a>
+                <a href="#" onclick="logout(); return false;" class="list-group-item list-group-item-action bg-transparent second-text fw-bold text-danger">
+                    <i class="fas fa-sign-out-alt me-2"></i>تسجيل الخروج
+                </a>
+            </div>
+        </div>
+
+        <!-- المحتوى الرئيسي -->
+        <div id="page-content-wrapper">
+            <nav class="navbar navbar-expand-lg navbar-light bg-transparent py-4 px-4">
+                <div class="d-flex align-items-center">
+                    <i class="fas fa-align-left primary-text fs-4 me-3" id="menu-toggle"></i>
+                    <h2 class="fs-2 m-0">لوحة التحكم</h2>
+                </div>
+                <div class="ms-auto d-flex align-items-center">
+                    <div class="dropdown" id="user-dropdown-container">
+                        <a href="#" class="d-flex align-items-center text-decoration-none text-dark dropdown-toggle" id="user-display-name" data-bs-toggle="dropdown" aria-expanded="false">
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="user-display-name">
+                            <li><a class="dropdown-item" href="profile.html"><i class="fas fa-user-edit me-2"></i>الملف الشخصي</a></li>
+                            <li id="member-face-data-link" class="d-none"><a class="dropdown-item" href="face-data.html"><i class="fas fa-user-shield me-2"></i>خصوصية بيانات الوجه</a></li>
+                            <li id="admin-settings-link"><a class="dropdown-item" href="settings.html"><i class="fas fa-cogs me-2"></i>إعدادات الموقع</a></li>
+                            <li><a class="dropdown-item" href="#" onclick="logoutAllDevices(); return false;"><i class="fas fa-sign-out-alt me-2"></i>تسجيل الخروج من جميع الأجهزة</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-danger" href="#" onclick="logout(); return false;"><i class="fas fa-sign-out-alt me-2"></i>تسجيل الخروج</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="container-fluid px-4">
+                <!-- بطاقات الإحصائيات -->
+                <div class="row g-3 my-2">
+                    <div class="col-md-3" id="stats-members">
+                        <div class="p-3 bg-white shadow-sm d-flex justify-content-around align-items-center rounded">
+                            <div>
+                                <h3 class="fs-2" id="total-members-count">0</h3>
+                                <p class="fs-5">الأعضاء</p>
+                            </div>
+                            <i class="fas fa-users fs-1 primary-text border rounded-full secondary-bg p-3"></i>
+                        </div>
+                    </div>
+                    <div class="col-md-3" id="stats-news">
+                        <div class="p-3 bg-white shadow-sm d-flex justify-content-around align-items-center rounded">
+                            <div id="total-news-count-container">
+                                <h3 class="fs-2" id="total-news-count">0</h3>
+                                <p class="fs-5">الأخبار</p>
+                            </div>
+                            <i class="fas fa-newspaper fs-1 primary-text border rounded-full secondary-bg p-3"></i>
+                        </div>
+                    </div>
+                    <div class="col-md-3" id="stats-committees">
+                        <div class="p-3 bg-white shadow-sm d-flex justify-content-around align-items-center rounded">
+                            <div>
+                                <h3 class="fs-2" id="total-committees-count">0</h3>
+                                <p class="fs-5">اللجان</p>
+                            </div>
+                            <i class="fas fa-sitemap fs-1 primary-text border rounded-full secondary-bg p-3"></i>
+                        </div>
+                    </div>
+                    <div class="col-md-3" id="stats-voting">
+                        <div class="p-3 bg-white shadow-sm d-flex justify-content-around align-items-center rounded">
+                            <div>
+                                <h3 class="fs-2" id="total-votes-count">0</h3>
+                                <p class="fs-5">التصويتات</p>
+                            </div>
+                            <i class="fas fa-poll fs-1 primary-text border rounded-full secondary-bg p-3"></i>
+                        </div>
+                    </div>
+                    <div class="col-md-3" id="stats-messages">
+                        <div class="p-3 bg-white shadow-sm d-flex justify-content-around align-items-center rounded">
+                            <div>
+                                <h3 class="fs-2" id="total-messages-count">0</h3>
+                                <p class="fs-5">الرسائل</p>
+                            </div>
+                            <i class="fas fa-envelope fs-1 primary-text border rounded-full secondary-bg p-3"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- اقتراحات تحسين النظام -->
+                <div class="row my-5" id="improvement-suggestions-section">
+                    <div class="col-12 mb-3">
+                        <h3 class="fs-4 mb-1">اقتراحات تحسين النظام</h3>
+                        <p class="text-muted mb-0">قائمة بالجهود المقترحة لتطوير المشروع وتسوية حالتها داخلياً.</p>
+                    </div>
+                    <div class="col-lg-4 col-md-6 mb-3">
+                        <article class="card improvement-suggestion-card h-100 shadow-sm border-0">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <i class="fas fa-bug fs-3 text-danger"></i>
+                                    <span class="badge text-bg-warning">مهم</span>
+                                </div>
+                                <h5 class="card-title">إصلاح الأخطاء وتشغيل الاختبارات</h5>
+                                <p class="card-text text-muted">تحليل الأعطال وتشغيل اختبارات API وقاعدة البيانات والواجهات.</p>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col-lg-4 col-md-6 mb-3">
+                        <article class="card improvement-suggestion-card h-100 shadow-sm border-0">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <i class="fas fa-shield-halved fs-3 text-primary"></i>
+                                    <span class="badge text-bg-danger">أولوية عالية</span>
+                                </div>
+                                <h5 class="card-title">مراجعة الأمان وحماية API وقاعدة البيانات</h5>
+                                <p class="card-text text-muted">مراجعة الصلاحيات والاستيراد والتخزين والحقن وسياسات الجلسات.</p>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col-lg-4 col-md-6 mb-3">
+                        <article class="card improvement-suggestion-card h-100 shadow-sm border-0">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <i class="fas fa-display fs-3 text-success"></i>
+                                    <span class="badge text-bg-success">تجربة المستخدم</span>
+                                </div>
+                                <h5 class="card-title">تحسين واجهات المستخدم والتصميم</h5>
+                                <p class="card-text text-muted">تحسين الاستجابة وإتاحة الواجهات وسهولة التنقل وتجربة الاستخدام.</p>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col-lg-4 col-md-6 mb-3">
+                        <article class="card improvement-suggestion-card h-100 shadow-sm border-0">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <i class="fas fa-comments fs-3 text-info"></i>
+                                    <span class="badge text-bg-primary">ميزة</span>
+                                </div>
+                                <h5 class="card-title">تطوير اقتراحات المواطنين والإشعارات</h5>
+                                <p class="card-text text-muted">تحسين سير المراجعة والمتابعة وإرسال الإشعارات لأصحاب المقترحات.</p>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col-lg-4 col-md-6 mb-3">
+                        <article class="card improvement-suggestion-card h-100 shadow-sm border-0">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <i class="fas fa-user-shield fs-3 text-secondary"></i>
+                                    <span class="badge text-bg-secondary">حسابات وصلاحيات</span>
+                                </div>
+                                <h5 class="card-title">تحسين التعرف على الوجه والحسابات والصلاحيات</h5>
+                                <p class="card-text text-muted">تعزيز المصادقة وإدارة الحسابات وتطبيق أقل صلاحيات ممكنة.</p>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col-lg-4 col-md-6 mb-3">
+                        <article class="card improvement-suggestion-card h-100 shadow-sm border-0">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <i class="fas fa-database fs-3 text-primary"></i>
+                                    <span class="badge text-bg-info">بيانات وتشغيل</span>
+                                </div>
+                                <h5 class="card-title">تنظيم قاعدة البيانات والنسخ الاحتياطي والاستعادة</h5>
+                                <p class="card-text text-muted">تحسين الفهارس والنسخ المجدولة والتحقق من صحة الاستعادة.</p>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col-lg-4 col-md-6 mb-3">
+                        <article class="card improvement-suggestion-card h-100 shadow-sm border-0">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <i class="fas fa-server fs-3 text-warning"></i>
+                                    <span class="badge text-bg-dark">تشغيل وأداء</span>
+                                </div>
+                                <h5 class="card-title">تحسين Docker والخادم والأداء</h5>
+                                <p class="card-text text-muted">تحسين البناء والتكوين والاعتمادات واللوجات وزمن الاستجابة.</p>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col-lg-4 col-md-6 mb-3">
+                        <article class="card improvement-suggestion-card h-100 shadow-sm border-0">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <i class="fas fa-book fs-3 text-success"></i>
+                                    <span class="badge text-bg-light border">توثيق وصيانة</span>
+                                </div>
+                                <h5 class="card-title">إنشاء توثيق شامل وتنظيف الشيفرة وإعادة تنظيمها</h5>
+                                <p class="card-text text-muted">إضافة توثيق التشغيل والصيانة وتنظيف الملفات وتحسين بنية المشروع.</p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- تسجيل حساب برلماني مباشر -->
+                <div class="row my-5 d-none" id="direct-member-registration-section">
+                    <div class="col-12 mb-3">
+                        <h3 class="fs-4 mb-1">تسجيل عضو برلماني مباشر</h3>
+                        <p class="text-muted mb-0">أنشئ حساباً لعضو موجود، أو أضف عضواً جديداً وحساباً له في خطوة واحدة.</p>
+                    </div>
+                    <div class="col-12">
+                        <form id="direct-member-registration-form" class="card card-body shadow-sm border-0">
+                            <div class="row g-3">
+                                <div class="col-md-4">
+                                    <label class="form-label" for="direct-member-username">اسم المستخدم</label>
+                                    <input class="form-control" id="direct-member-username" maxlength="120" required>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label" for="direct-member-password">كلمة المرور</label>
+                                    <input type="password" class="form-control" id="direct-member-password" minlength="12" maxlength="256" required>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label" for="direct-member-full-name">الاسم البرلماني الكامل</label>
+                                    <input class="form-control" id="direct-member-full-name" maxlength="120" required>
+                                </div>
+                                <div class="col-md-4 d-flex align-items-end">
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="checkbox" id="direct-member-create-member">
+                                        <label class="form-check-label" for="direct-member-create-member">إنشاء العضو أيضاً</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 direct-member-new-only d-none">
+                                    <label class="form-label" for="direct-member-position">المنصب</label>
+                                    <input class="form-control" id="direct-member-position" value="عضو برلماني">
+                                </div>
+                                <div class="col-md-4 direct-member-new-only d-none">
+                                    <label class="form-label" for="direct-member-district">الدائرة الانتخابية</label>
+                                    <input class="form-control" id="direct-member-district">
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-primary">إنشاء الحساب البرلماني</button>
+                                    <span id="direct-member-registration-feedback" class="ms-2" aria-live="polite"></span>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- قسم إدارة الأعضاء -->
+                <div class="row my-5" id="members-section">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h3 class="fs-4 mb-0">قائمة الأعضاء</h3>
+                        <div class="d-flex">
+                            <input type="text" class="form-control me-2" id="memberSearchInput" placeholder="بحث بالاسم..." style="max-width: 250px;">
+                            <button class="btn btn-success" onclick="exportMembersToCSV()">
+                                <i class="fas fa-file-csv me-2"></i>تصدير CSV
+                            </button>
+                            <button class="btn btn-primary ms-2" data-bs-toggle="modal" data-bs-target="#addMemberModal" id="add-member-button">
+                                <i class="fas fa-plus me-2"></i>إضافة عضو
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="table-responsive bg-white rounded shadow-sm">
+                            <table class="table table-hover mb-0 align-middle">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th scope="col" class="sortable" data-sort="id" style="cursor: pointer;"># <i class="fas fa-sort"></i></th>
+                                        <th scope="col" class="sortable" data-sort="name" style="cursor: pointer;">الاسم <i class="fas fa-sort"></i></th>
+                                        <th scope="col" class="sortable" data-sort="position" style="cursor: pointer;">المنصب <i class="fas fa-sort"></i></th>
+                                        <th scope="col" class="sortable" data-sort="district" style="cursor: pointer;">الدائرة <i class="fas fa-sort"></i></th>
+                                        <th scope="col">إجراءات</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="membersTableBody">
+                                    <!-- سيتم ملء البيانات بواسطة JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- قسم إدارة الأخبار -->
+                <div class="row my-5" id="news-section">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h3 class="fs-4 mb-0">قائمة الأخبار</h3>
+                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addNewsModal" id="add-news-button">
+                            <i class="fas fa-plus me-2"></i>إضافة خبر
+                        </button>
+                    </div>
+                    <div class="col">
+                        <div class="table-responsive bg-white rounded shadow-sm">
+                            <table class="table table-hover mb-0 align-middle">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th scope="col">#</th>
+                                        <th scope="col">العنوان</th>
+                                        <th scope="col">الكاتب</th>
+                                        <th scope="col">التاريخ</th>
+                                        <th scope="col">إجراءات</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="newsTableBody">
+                                    <!-- سيتم ملء البيانات بواسطة JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- قسم إدارة التصويت -->
+                <div class="row my-5" id="voting-section">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h3 class="fs-4 mb-0" id="voting-section-title">جلسات التصويت</h3>
+                        <button class="btn btn-primary d-none" id="btn-create-vote" data-bs-toggle="modal" data-bs-target="#addVoteModal">
+                            <i class="fas fa-plus me-2"></i>إنشاء جلسة تصويت
+                        </button>
+                    </div>
+                    <div class="col" id="voting-container">
+                        <!-- واجهة الإدارة: تظهر للمسؤول والمحرر فقط -->
+                        <div class="table-responsive bg-white rounded shadow-sm d-none" id="admin-votes-table">
+                            <table class="table table-hover mb-0 align-middle">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th scope="col">#</th>
+                                        <th scope="col">الموضوع</th>
+                                        <th scope="col">الحالة</th>
+                                        <th scope="col">إجراءات</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="votesTableBody">
+                                    <!-- سيتم ملء البيانات بواسطة JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                        <!-- واجهة التصويت: تظهر للأعضاء المسجلين -->
+                        <div class="row g-3" id="user-votes-cards">
+                            <!-- سيتم ملؤه بواسطة JS كبطاقات تصويت -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row my-5" id="bills-section">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div>
+                            <h3 class="fs-4 mb-1">متابعة مشاريع القوانين</h3>
+                            <p class="text-muted mb-0">أضف المشاريع وسجّل كل مرحلة ليتمكن المواطنون من متابعتها.</p>
+                        </div>
+                        <button class="btn btn-primary" type="button" onclick="openBillForm()">
+                            <i class="fas fa-plus me-2"></i>إضافة مشروع قانون
+                        </button>
+                    </div>
+                    <div class="col">
+                        <div class="table-responsive bg-white rounded shadow-sm">
+                            <table class="table table-hover mb-0 align-middle">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th scope="col">رقم المشروع</th>
+                                        <th scope="col">العنوان</th>
+                                        <th scope="col">المرحلة الحالية</th>
+                                        <th scope="col">إجراءات</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="billsTableBody">
+                                    <tr><td colspan="4" class="text-center text-muted">جاري تحميل المشاريع...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row my-5" id="sessions-section">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div>
+                            <h3 class="fs-4 mb-1">جدول الجلسات</h3>
+                            <p class="text-muted mb-0">أضف مواعيد الجلسات لتظهر للعامة مع تذكير داخل الموقع خلال الـ24 ساعة السابقة.</p>
+                        </div>
+                        <button class="btn btn-primary" type="button" onclick="openSessionForm()">
+                            <i class="fas fa-plus me-2"></i>إضافة جلسة
+                        </button>
+                    </div>
+                    <div class="col">
+                        <div class="table-responsive bg-white rounded shadow-sm">
+                            <table class="table table-hover mb-0 align-middle">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th scope="col">موعد الجلسة</th>
+                                        <th scope="col">العنوان</th>
+                                        <th scope="col">المكان</th>
+                                        <th scope="col">إجراءات</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="sessionsTableBody">
+                                    <tr><td colspan="4" class="text-center text-muted">جاري تحميل الجلسات...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row my-5" id="citizen-proposals-section">
+                    <div class="col-12 mb-3">
+                        <h3 class="fs-4 mb-1">مقترحات المواطنين</h3>
+                        <p class="text-muted mb-0">راجع المقترحات الواردة، حدّث حالتها وأضف ملاحظة تظهر لصاحب رقم المتابعة.</p>
+                    </div>
+                    <div class="col">
+                        <div class="table-responsive bg-white rounded shadow-sm">
+                            <table class="table table-hover mb-0 align-middle">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th scope="col">تاريخ الإرسال</th>
+                                        <th scope="col">عنوان المقترح</th>
+                                        <th scope="col">مقدم المقترح</th>
+                                        <th scope="col">الحالة</th>
+                                        <th scope="col">إجراء</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="citizenProposalsTableBody">
+                                    <tr><td colspan="5" class="text-center text-muted">جاري تحميل المقترحات...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row my-5" id="documents-section">
+                    <div class="col-12 mb-3">
+                        <h3 class="fs-4 mb-1">مكتبة الوثائق البرلمانية</h3>
+                        <p class="text-muted mb-0">ارفع ملفات PDF لمحاضر الجلسات ومشاريع القوانين والتقارير كي تصبح متاحة للزوار.</p>
+                    </div>
+
+                    <div class="row my-5" id="public-polls-section">
+                        <div class="col-12 mb-3">
+                            <h3 class="fs-4 mb-1">استطلاعات الرأي العامة</h3>
+                            <p class="text-muted mb-0">أنشئ استطلاعاً استشارياً حول مشروع قانون، ثم انشره أو أغلقه.</p>
+                        </div>
+                        <div class="col-12 mb-4">
+                            <form id="public-poll-form" class="card card-body shadow-sm border-0">
+                                <div class="row g-3">
+                                    <div class="col-lg-6">
+                                        <label class="form-label" for="public-poll-question">السؤال</label>
+                                        <input class="form-control" id="public-poll-question" maxlength="255" required>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <label class="form-label" for="public-poll-bill-title">مشروع القانون المرتبط</label>
+                                        <input class="form-control" id="public-poll-bill-title" maxlength="255" required>
+                                    </div>
+                                    <div class="col-lg-8">
+                                        <label class="form-label" for="public-poll-options">خيارات الإجابة (خيار في كل سطر، من 2 إلى 6)</label>
+                                        <textarea class="form-control" id="public-poll-options" rows="4" required></textarea>
+                                    </div>
+                                    <div class="col-lg-4">
+                                        <label class="form-label" for="public-poll-status">حالة الاستطلاع</label>
+                                        <select class="form-select" id="public-poll-status">
+                                            <option value="draft">مسودة</option>
+                                            <option value="open">منشور ومفتوح للتصويت</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-12">
+                                        <button class="btn btn-primary" type="submit" id="public-poll-submit">إنشاء الاستطلاع</button>
+                                        <span id="public-poll-feedback" class="ms-2" aria-live="polite"></span>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="col-12">
+                            <div class="table-responsive bg-white rounded shadow-sm">
+                                <table class="table table-hover mb-0 align-middle">
+                                    <thead class="table-light">
+                                        <tr><th>السؤال</th><th>المشروع</th><th>الحالة</th><th>إجراءات</th></tr>
+                                    </thead>
+                                    <tbody id="public-polls-table">
+                                        <tr><td colspan="4" class="text-center text-muted">جارٍ تحميل الاستطلاعات...</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 mb-4">
+                        <form id="document-upload-form" class="card card-body shadow-sm border-0">
+                            <div class="row g-3 align-items-end">
+                                <div class="col-lg-4">
+                                    <label class="form-label" for="document-title">عنوان الوثيقة</label>
+                                    <input class="form-control" id="document-title" name="title" maxlength="255" required>
+                                </div>
+                                <div class="col-md-6 col-lg-3">
+                                    <label class="form-label" for="document-type">نوع الوثيقة</label>
+                                    <select class="form-select" id="document-type" name="type" required>
+                                        <option value="session_minutes">محضر جلسة</option>
+                                        <option value="bill">مشروع قانون</option>
+                                        <option value="report">تقرير</option>
+                                        <option value="other">وثيقة أخرى</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 col-lg-2">
+                                    <label class="form-label" for="document-date">تاريخ الوثيقة</label>
+                                    <input class="form-control" id="document-date" name="documentDate" type="date">
+                                </div>
+                                <div class="col-lg-3">
+                                    <label class="form-label" for="document-file">ملف PDF (حتى 10 ميغابايت)</label>
+                                    <input class="form-control" id="document-file" name="document" type="file" accept="application/pdf,.pdf" required>
+                                </div>
+                                <div class="col-12">
+                                    <button class="btn btn-primary" type="submit" id="document-upload-button">
+                                        <i class="fas fa-upload me-2" aria-hidden="true"></i>رفع ونشر الوثيقة
+                                    </button>
+                                    <span id="document-upload-feedback" class="ms-2" aria-live="polite"></span>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="col-12">
+                        <div class="table-responsive bg-white rounded shadow-sm">
+                            <table class="table table-hover mb-0 align-middle">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th scope="col">التاريخ</th>
+                                        <th scope="col">العنوان</th>
+                                        <th scope="col">النوع</th>
+                                        <th scope="col">الملف</th>
+                                        <th scope="col">إجراء</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="documentsTableBody">
+                                    <tr><td colspan="5" class="text-center text-muted">جارٍ تحميل الوثائق...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- قسم إدارة اللجان -->
+                <div class="row my-5" id="committees-section">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h3 class="fs-4 mb-0">قائمة اللجان البرلمانية</h3>
+                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addCommitteeModal">
+                            <i class="fas fa-plus me-2"></i>إضافة لجنة
+                        </button>
+                    </div>
+                    <div class="col">
+                        <div class="table-responsive bg-white rounded shadow-sm">
+                            <table class="table table-hover mb-0 align-middle">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th scope="col">#</th>
+                                        <th scope="col">اسم اللجنة</th>
+                                        <th scope="col">الوصف</th>
+                                        <th scope="col">إجراءات</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="committeesTableBody">
+                                    <!-- سيتم ملء البيانات بواسطة JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- قسم طلبات الدخول بالوجه المعلقة -->
+                <div class="row my-5 d-none" id="face-requests-section">
+                    <div class="col-12">
+                        <div class="card shadow-sm border-0">
+                            <div class="card-header bg-warning text-dark fw-bold d-flex justify-content-between align-items-center">
+                                <span><i class="fas fa-camera me-2"></i>طلبات الصور والتصويت المعلق (مراجعة المسؤول فقط)</span>
+                                <button class="btn btn-danger btn-sm" onclick="rejectAllFaces()"><i class="fas fa-trash-sweep me-1"></i>رفض جميع الطلبات</button>
+                            </div>
+                            <div class="card-body">
+                                <div class="row g-3" id="pending-faces-container">
+                                    <!-- سيتم ملؤه بواسطة JS -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- قسم سجل عمليات المسؤول -->
+                <div class="row my-5 d-none" id="logs-section">
+                    <div class="col-12">
+                        <div class="card shadow-sm border-0">
+                            <div class="card-header bg-dark text-white fw-bold d-flex justify-content-between align-items-center">
+                                <span><i class="fas fa-list-alt me-2"></i>سجل عمليات المسؤول (System Logs)</span>
+                                <div>
+                                    <button class="btn btn-outline-info btn-sm me-2" onclick="downloadLogFile()"><i class="fas fa-download me-1"></i>تحميل السجل</button>
+                                    <button class="btn btn-outline-light btn-sm" onclick="loadAdminLogs()"><i class="fas fa-sync-alt"></i> تحديث</button>
+                                </div>
+                            </div>
+                            <div class="card-body p-0">
+                                <div class="bg-light p-3" style="max-height: 400px; overflow-y: auto;">
+                                    <ul class="list-group list-group-flush small" id="admin-logs-container">
+                                        <!-- سيتم ملؤه بواسطة JS -->
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- قسم الرسائل الواردة -->
+                <div class="row my-5" id="messages-section">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h3 class="fs-4 mb-0">الرسائل الواردة</h3>
+                        <div class="d-flex align-items-center">
+                            <div id="message-filter-buttons" class="btn-group" role="group" aria-label="Filter messages">
+                                <button type="button" class="btn btn-sm btn-outline-secondary active" data-filter="all">الكل</button>
+                                <button type="button" class="btn btn-sm btn-outline-success" data-filter="suggestion">اقتراحات</button>
+                                <button type="button" class="btn btn-sm btn-outline-danger" data-filter="complaint">شكاوى</button>
+                                <button type="button" class="btn btn-sm btn-outline-info" data-filter="inquiry">استفسارات</button>
+                            </div>
+                            <button class="btn btn-sm btn-success ms-2" onclick="exportMessagesToCSV()" title="تصدير الرسائل الحالية">
+                                <i class="fas fa-file-excel me-2"></i>تصدير
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="table-responsive bg-white rounded shadow-sm">
+                            <table class="table table-hover mb-0 align-middle">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th scope="col">التاريخ</th>
+                                        <th scope="col">الاسم</th>
+                                        <th scope="col">النوع</th>
+                                        <th scope="col">الموضوع</th>
+                                        <th scope="col">الحالة</th>
+                                        <th scope="col">الرسالة</th>
+                                        <th scope="col">إجراءات</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="messagesTableBody">
+                                    <!-- سيتم ملء البيانات بواسطة JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- قسم المستخدم العادي: إرسال الطلبات ومتابعتها -->
+                <div id="user-requests-section" class="d-none">
+                    <div class="row my-5">
+                        <div class="col-lg-5">
+                            <div class="card shadow-sm border-0">
+                                <div class="card-header bg-primary text-white">
+                                    <h5 class="mb-0"><i class="fas fa-pen-nib me-2"></i>إرسال طلب جديد</h5>
+                                </div>
+                                <div class="card-body p-4">
+                                    <form id="userRequestForm">
+                                        <div class="mb-3">
+                                            <label class="form-label">الاسم</label>
+                                            <input type="text" class="form-control" id="userContactName" readonly>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">البريد الإلكتروني</label>
+                                            <input type="email" class="form-control" id="userContactEmail" required>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">نوع الطلب</label>
+                                            <select class="form-select" id="userContactType">
+                                                <option value="suggestion">اقتراح</option>
+                                                <option value="complaint">شكوى</option>
+                                                <option value="inquiry">استفسار</option>
+                                            </select>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">الموضوع</label>
+                                            <input type="text" class="form-control" id="userContactSubject" required>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">تفاصيل الطلب</label>
+                                            <textarea class="form-control" id="userContactMessage" rows="4" required></textarea>
+                                        </div>
+                                        <button type="button" class="btn btn-primary w-100" onclick="saveUserRequest()">إرسال الطلب</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-7">
+                            <h3 class="fs-4 mb-3">تاريخ طلباتي</h3>
+                            <div class="table-responsive bg-white rounded shadow-sm">
+                                <table class="table table-hover mb-0 align-middle">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th scope="col">التاريخ</th>
+                                            <th scope="col">النوع</th>
+                                            <th scope="col">الموضوع</th>
+                                            <th scope="col">الحالة</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="userMessagesTableBody">
+                                        <!-- سيتم عرض رسائل المستخدم فقط هنا بواسطة JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة منبثقة لإضافة/تعديل عضو -->
+    <div class="modal fade" id="addMemberModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">بيانات العضو</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="memberForm">
+                        <input type="hidden" id="memberId">
+                        <div class="mb-3">
+                            <label class="form-label">الاسم الكامل</label>
+                            <input type="text" class="form-control" id="memberName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">المنصب</label>
+                            <input type="text" class="form-control" id="memberPosition" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">الدائرة الانتخابية</label>
+                            <select class="form-select" id="memberDistrict">
+                                <option value="انجمينا">انجمينا</option>
+                                <option value="أبشي">أبشي</option>
+                                <option value="موندو">موندو</option>
+                                <option value="سار">سار</option>
+                                <option value="فايا">فايا</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">رابط الصورة (اختياري)</label>
+                            <input type="text" class="form-control" id="memberImage" placeholder="https://...">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">أو ارفع صورة من الجهاز</label>
+                            <input type="file" class="form-control" id="memberImageFile" accept="image/jpeg,image/png,image/webp">
+                            <small class="text-muted">JPEG أو PNG أو WEBP، بحد أقصى 5 ميغابايت.</small>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">نبذة مختصرة</label>
+                            <textarea class="form-control" id="memberBio" rows="3"></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">اللجان البرلمانية</label>
+                            <input type="text" class="form-control" id="memberCommittees"
+                                   placeholder="لجنة المالية، لجنة التشريع">
+                            <small class="text-muted">أدخل أسماء اللجان مفصولة بفواصل عربية أو إنجليزية.</small>
+                        </div>
+                        <div class="mb-3 border-top pt-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="memberCreateAccount">
+                                <label class="form-check-label" for="memberCreateAccount">إنشاء حساب برلماني لهذا العضو أيضاً</label>
+                            </div>
+                            <div id="memberAccountFields" class="row g-2 mt-1 d-none">
+                                <div class="col-md-6">
+                                    <label class="form-label" for="memberAccountUsername">اسم المستخدم</label>
+                                    <input type="text" class="form-control" id="memberAccountUsername" maxlength="120">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label" for="memberAccountPassword">كلمة المرور</label>
+                                    <input type="password" class="form-control" id="memberAccountPassword" minlength="12" maxlength="256">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mb-3 border-top pt-3">
+                            <label class="form-label fw-bold"><i class="fas fa-fingerprint me-1"></i>تسجيل بصمة الوجه يدوياً</label>
+                            <div class="input-group">
+                                <input type="file" class="form-control" id="manualFaceUpload" accept="image/*">
+                                <button class="btn btn-outline-primary" type="button" onclick="uploadFaceManual()">رفع وتشفير</button>
+                            </div>
+                            <small class="text-muted">ارفع صورة واضحة لوجه الموظف ليتمكن من الدخول عبر الكاميرا مستقبلاً.</small>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+                    <button type="button" class="btn btn-primary" onclick="saveMember()">حفظ</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة منبثقة لعرض نتائج التصويت -->
+    <div class="modal fade" id="voteResultsModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title">نتائج التصويت</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <h4 id="resultVoteTitle" class="text-center mb-4"></h4>
+                    <div id="resultsStats">
+                        <!-- سيتم عرض أشرطة التقدم هنا -->
+                    </div>
+                    <hr>
+                    <div class="text-center text-muted">
+                        <small>إجمالي الأصوات: <span id="totalVotersCount">0</span></small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة منبثقة للتحقق من الوجه قبل التصويت -->
+    <div class="modal fade" id="voterFaceAuthModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title"><i class="fas fa-user-shield me-2"></i>تحقق من الهوية</h5>
+                </div>
+                <div class="modal-body text-center">
+                    <p class="mb-3">إذا كانت بصمتك معتمدة، تحقّق بالكاميرا لتسجيل الصوت مباشرة. أو ارفع صورة بموافقتك لتنتظر مراجعة المسؤول؛ لن يُحتسب الصوت قبل الموافقة.</p>
+                    <div class="video-container mb-3" style="width: 100%; border-radius: 10px; overflow: hidden; background: #000;">
+                        <video id="votingVideo" width="100%" height="auto" autoplay muted playsinline style="transform: scaleX(-1);"></video>
+                    </div>
+                    <div id="voting-face-status" class="alert alert-info py-2" role="status" aria-live="polite">جاري تهيئة الكاميرا...</div>
+                    <hr>
+                    <div class="text-start">
+                        <label class="form-label fw-bold" for="voteReviewPhoto">رفع صورة لمراجعة المسؤول</label>
+                        <input type="file" id="voteReviewPhoto" class="form-control mb-2" accept="image/jpeg,image/png,image/webp">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="voteReviewConsent">
+                            <label class="form-check-label small" for="voteReviewConsent">
+                                أوافق على حفظ الصورة مشفرة في قاعدة بيانات المشروع ليراجعها المسؤول. يبقى صوتي معلقاً ولا يُحتسب حتى الموافقة.
+                            </label>
+                        </div>
+                        <button type="button" class="btn btn-outline-primary w-100 mt-2" id="submitVoteReviewPhoto">
+                            إرسال الصورة والصوت للمراجعة
+                        </button>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-success" id="confirmVoteFace" disabled>تحقق من الوجه وسجّل الصوت</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة منبثقة لعرض نتائج التصويت -->
+    <div class="modal fade" id="voteResultsModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title">نتائج التصويت</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <h4 id="resultVoteTitle" class="text-center mb-4"></h4>
+                    <div id="resultsStats">
+                        <!-- سيتم عرض أشرطة التقدم هنا -->
+                    </div>
+                    <hr>
+                    <div class="text-center text-muted">
+                        <small>إجمالي الأصوات: <span id="totalVotersCount">0</span></small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة منبثقة لإضافة/تعديل جلسة تصويت -->
+    <div class="modal fade" id="addVoteModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">بيانات جلسة التصويت</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="voteForm">
+                        <input type="hidden" id="voteId">
+                        <div class="mb-3">
+                            <label class="form-label" for="voteProjectTitle">اسم المشروع التشريعي</label>
+                            <input type="text" class="form-control" id="voteProjectTitle" maxlength="255"
+                                   placeholder="مثال: مشروع قانون المالية" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="voteProjectNumber">رقم المشروع (اختياري)</label>
+                            <input type="text" class="form-control" id="voteProjectNumber" maxlength="50"
+                                   placeholder="مثال: 2026/12">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">موضوع الاقتراع / المادة</label>
+                            <input type="text" class="form-control" id="voteTitle" placeholder="مثال: مشروع قانون المالية 2024" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">النص التفصيلي للمادة</label>
+                            <textarea class="form-control" id="voteDescription" rows="6" placeholder="اكتب نص القانون أو المادة المقترحة هنا بالتفصيل..." required></textarea>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">تاريخ البدء</label>
+                                <input type="date" class="form-control" id="voteStartDate" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">تاريخ الانتهاء</label>
+                                <input type="date" class="form-control" id="voteEndDate" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">حالة الجلسة</label>
+                            <select class="form-select" id="voteStatus">
+                                <option value="active">نشط (مفتوح للتصويت)</option>
+                                <option value="closed">مغلق</option>
+                                <option value="draft">مسودة</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+                    <button type="button" class="btn btn-primary" onclick="saveVote()">حفظ الجلسة</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة منبثقة لإضافة/تعديل خبر -->
+    <div class="modal fade" id="addNewsModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">بيانات الخبر</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="newsForm">
+                        <input type="hidden" id="newsId">
+                        <div class="mb-3">
+                            <label class="form-label">عنوان الخبر</label>
+                            <input type="text" class="form-control" id="newsTitle" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">تاريخ الخبر</label>
+                            <input type="date" class="form-control" id="newsDate" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">رابط الصورة</label>
+                            <input type="text" class="form-control" id="newsImage" placeholder="https://...">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">رابط منشور فيسبوك (بديل للصورة)</label>
+                            <input type="text" class="form-control" id="newsFbLink" placeholder="https://www.facebook.com/...">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">محتوى الخبر</label>
+                            <textarea class="form-control" id="newsContent" rows="5"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+                    <button type="button" class="btn btn-primary" onclick="saveNews()">حفظ</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة منبثقة لإضافة/تعديل لجنة -->
+    <div class="modal fade" id="addCommitteeModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">بيانات اللجنة</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="committeeForm">
+                        <input type="hidden" id="committeeId">
+                        <div class="mb-3">
+                            <label class="form-label">اسم اللجنة</label>
+                            <input type="text" class="form-control" id="committeeName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">وصف اللجنة</label>
+                            <textarea class="form-control" id="committeeDescription" rows="4"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+                    <button type="button" class="btn btn-primary" onclick="saveCommittee()">حفظ</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="billModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="billModalTitle">إضافة مشروع قانون</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="billForm">
+                        <input type="hidden" id="billId">
+                        <div class="mb-3">
+                            <label class="form-label" for="billTitle">عنوان مشروع القانون</label>
+                            <input type="text" class="form-control" id="billTitle" maxlength="255" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="billNumber">رقم المشروع (اختياري)</label>
+                            <input type="text" class="form-control" id="billNumber" maxlength="50">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="billDescription">نبذة عن المشروع</label>
+                            <textarea class="form-control" id="billDescription" rows="3" maxlength="5000"></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="billProjectUrl">رابط نص المشروع أو النسخة الحالية (HTTPS)</label>
+                            <input type="url" class="form-control" id="billProjectUrl" maxlength="500" placeholder="https://...">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="billAmendmentNotes">ملخص التعديلات (اختياري)</label>
+                            <textarea class="form-control" id="billAmendmentNotes" rows="3" maxlength="5000"></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="billRelatedVoteId">رقم التصويت المرتبط (اختياري)</label>
+                            <input type="number" class="form-control" id="billRelatedVoteId" min="1" step="1">
+                        </div>
+                        <fieldset id="billInitialStageFields">
+                            <legend class="fs-6 fw-bold">المرحلة الأولى</legend>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label" for="billInitialStage">المرحلة</label>
+                                    <select class="form-select" id="billInitialStage" required>
+                                        <option value="submitted">تقديم المشروع</option>
+                                        <option value="committee_review">دراسة اللجنة المختصة</option>
+                                        <option value="plenary_debate">المناقشة في الجلسة العامة</option>
+                                        <option value="voting">التصويت</option>
+                                        <option value="approved">تمت المصادقة</option>
+                                        <option value="rejected">لم تتم المصادقة</option>
+                                        <option value="withdrawn">سحب المشروع</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label" for="billInitialStageDate">تاريخ المرحلة</label>
+                                    <input type="date" class="form-control" id="billInitialStageDate" required>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label" for="billInitialStageNote">تفاصيل إضافية (اختياري)</label>
+                                    <textarea class="form-control" id="billInitialStageNote" rows="2" maxlength="2000"></textarea>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+                    <button type="button" class="btn btn-primary" onclick="saveBill()">حفظ المشروع</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="billVersionModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">إضافة نسخة أو تعديل للمشروع</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="billVersionForm">
+                        <input type="hidden" id="billVersionBillId">
+                        <div class="mb-3">
+                            <label class="form-label" for="billVersionLabel">اسم النسخة</label>
+                            <input class="form-control" id="billVersionLabel" maxlength="120" required placeholder="مثال: النسخة المحالة إلى اللجنة">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="billVersionDate">تاريخ النسخة</label>
+                            <input class="form-control" id="billVersionDate" type="date" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="billVersionUrl">رابط الوثيقة (HTTPS)</label>
+                            <input class="form-control" id="billVersionUrl" type="url" maxlength="500" required placeholder="https://...">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="billVersionAmendments">التعديلات في هذه النسخة</label>
+                            <textarea class="form-control" id="billVersionAmendments" rows="3" maxlength="5000"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+                    <button type="button" class="btn btn-primary" onclick="saveBillVersion()">حفظ النسخة</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="billStageModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">تسجيل مرحلة جديدة</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="billStageForm">
+                        <input type="hidden" id="billStageBillId">
+                        <div class="mb-3">
+                            <label class="form-label" for="billStage">المرحلة</label>
+                            <select class="form-select" id="billStage" required>
+                                <option value="submitted">تقديم المشروع</option>
+                                <option value="committee_review">دراسة اللجنة المختصة</option>
+                                <option value="plenary_debate">المناقشة في الجلسة العامة</option>
+                                <option value="voting">التصويت</option>
+                                <option value="approved">تمت المصادقة</option>
+                                <option value="rejected">لم تتم المصادقة</option>
+                                <option value="withdrawn">سحب المشروع</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="billStageDate">تاريخ المرحلة</label>
+                            <input type="date" class="form-control" id="billStageDate" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="billStageNote">تفاصيل المرحلة (اختياري)</label>
+                            <textarea class="form-control" id="billStageNote" rows="3" maxlength="2000"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+                    <button type="button" class="btn btn-primary" onclick="saveBillStage()">حفظ المرحلة</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="parliamentSessionModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="parliamentSessionModalTitle">إضافة جلسة</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="parliamentSessionForm">
+                        <input type="hidden" id="parliamentSessionId">
+                        <div class="mb-3">
+                            <label class="form-label" for="parliamentSessionTitle">عنوان الجلسة</label>
+                            <input type="text" class="form-control" id="parliamentSessionTitle" maxlength="255" required>
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label" for="parliamentSessionDate">التاريخ والوقت</label>
+                                <input type="datetime-local" class="form-control" id="parliamentSessionDate" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label" for="parliamentSessionLocation">المكان (اختياري)</label>
+                                <input type="text" class="form-control" id="parliamentSessionLocation" maxlength="255">
+                            </div>
+                        </div>
+                        <div class="mt-3">
+                            <label class="form-label" for="parliamentSessionDescription">التفاصيل (اختياري)</label>
+                            <textarea class="form-control" id="parliamentSessionDescription" rows="4" maxlength="5000"></textarea>
+                        </div>
+                        <div class="row g-3 mt-1">
+                            <div class="col-md-6">
+                                <label class="form-label" for="parliamentSessionStreamUrl">رابط البث المباشر (اختياري)</label>
+                                <input type="url" class="form-control" id="parliamentSessionStreamUrl" maxlength="500"
+                                       placeholder="https://...">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label" for="parliamentSessionRecordingUrl">رابط التسجيل (اختياري)</label>
+                                <input type="url" class="form-control" id="parliamentSessionRecordingUrl" maxlength="500"
+                                       placeholder="https://...">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label" for="parliamentSessionMinutesUrl">رابط محضر الجلسة (اختياري)</label>
+                                <input type="url" class="form-control" id="parliamentSessionMinutesUrl" maxlength="500"
+                                       placeholder="https://...">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label" for="parliamentSessionSummary">ملخص الجلسة (اختياري)</label>
+                                <textarea class="form-control" id="parliamentSessionSummary" rows="3" maxlength="5000"></textarea>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+                    <button type="button" class="btn btn-primary" onclick="saveParliamentSession()">حفظ الجلسة</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="citizenProposalModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">مراجعة مقترح مواطن</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="citizenProposalId">
+                    <h3 class="h5 fw-bold" id="citizenProposalTitle"></h3>
+                    <p class="mb-2" id="citizenProposalDescription"></p>
+                    <p class="small text-muted mb-3">
+                        مقدم المقترح: <span id="citizenProposalSubmitter"></span>
+                        <span class="mx-2">|</span>
+                        وسيلة التواصل: <span id="citizenProposalContact"></span>
+                    </p>
+                    <h4 class="h6 fw-bold">سجل الحالة</h4>
+                    <ol id="citizenProposalHistory" class="mb-4"></ol>
+                    <form id="citizenProposalUpdateForm">
+                        <div class="mb-3">
+                            <label class="form-label" for="citizenProposalStatus">الحالة الجديدة</label>
+                            <select class="form-select" id="citizenProposalStatus" required>
+                                <option value="received">تم الاستلام</option>
+                                <option value="under_review">قيد الدراسة</option>
+                                <option value="accepted">مقبول</option>
+                                <option value="rejected">غير مقبول</option>
+                                <option value="implemented">تم التنفيذ</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="citizenProposalNote">ملاحظة تظهر لصاحب المقترح (اختياري)</label>
+                            <textarea class="form-control" id="citizenProposalNote" rows="3" maxlength="2000"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إغلاق</button>
+                    <button type="button" class="btn btn-primary" onclick="saveCitizenProposalUpdate()">حفظ التحديث</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- إضافة مكتبة face-api.js للتحقق من جودة الصور محلياً قبل الرفع -->
+    <script src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+    <!-- استدعاء البيانات الأصلية -->
+    <script src="js/members-data.js"></script>
+    <script src="js/news-data.js"></script>
+    <script src="js/committees-data.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/members-api.js"></script>
+    <!-- استدعاء سكريبت لوحة التحكم -->
+    <script src="js/admin.js"></script>
+    <script>
+        var el = document.getElementById("wrapper");
+        var toggleButton = document.getElementById("menu-toggle");
+        toggleButton.onclick = function () { el.classList.toggle("toggled"); };
+
+        // تفعيل التمرير السلس للروابط الداخلية
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const href = this.getAttribute('href');
+                if (!href || href === '#') return;
+                const target = document.querySelector(href);
+                if (target) target.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>

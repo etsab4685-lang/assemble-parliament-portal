@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ابحث في أخبار الجمعية الوطنية التشادية ووثائقها ومشاريع القوانين ومحاضر الجلسات.">
+    <title>البحث الشامل - الجمعية الوطنية التشادية</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div data-site-navigation></div>
+    <script src="js/site-nav.js"></script>
+
+    <header class="page-header">
+        <div class="container">
+            <h1 class="fw-bold">البحث الشامل</h1>
+            <p class="lead mb-0">ابحث في الأخبار والوثائق ومحاضر الجلسات ومشاريع القوانين.</p>
+        </div>
+    </header>
+
+    <main class="py-5">
+        <div class="container">
+            <div class="row g-3 mb-4">
+                <div class="col-lg-6">
+                    <label class="form-label" for="site-search-query">كلمات البحث</label>
+                    <input class="form-control form-control-lg" id="site-search-query" type="search"
+                           placeholder="اكتب كلمة أو عبارة للبحث" autocomplete="off">
+                </div>
+                <div class="col-lg-3">
+                    <label class="form-label" for="site-search-type">ابحث في</label>
+                    <select class="form-select form-select-lg" id="site-search-type">
+                        <option value="all">جميع الأقسام</option>
+                        <option value="news">الأخبار</option>
+                        <option value="documents">الوثائق ومحاضر الجلسات</option>
+                        <option value="bills">مشاريع القوانين</option>
+                        <option value="sessions">الجلسات</option>
+                        <option value="committees">اللجان</option>
+                        <option value="members">الأعضاء</option>
+                    </select>
+                </div>
+                <div class="col-lg-3">
+                    <label class="form-label" for="site-search-date">التاريخ</label>
+                    <input class="form-control form-control-lg" id="site-search-date" type="date">
+                </div>
+            </div>
+            <p id="site-search-status" class="text-muted" role="status" aria-live="polite">جارٍ تحميل محتوى الموقع...</p>
+            <div id="site-search-errors" class="mb-3" aria-live="polite"></div>
+            <div id="site-search-results" class="row g-3" aria-live="polite"></div>
+        </div>
+    </main>
+
+    <footer class="text-center">
+        <div class="container">
+            <p class="mb-0">جميع الحقوق محفوظة &copy; الجمعية الوطنية التشادية</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/members-api.js"></script>
+    <script src="js/news-data.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/search.js"></script>
+</body>
+</html>

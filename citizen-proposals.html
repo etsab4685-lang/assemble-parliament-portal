@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="أرسل مقترحاً إلى الجمعية الوطنية التشادية وتابع حالته برقم سري.">
+    <title>مقترحات المواطنين - الجمعية الوطنية التشادية</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div data-site-navigation></div>
+    <script src="js/site-nav.js"></script>
+
+    <header class="page-header">
+        <div class="container">
+            <h1 class="fw-bold">مقترحات المواطنين</h1>
+            <p class="lead mb-0">أرسل مقترحك وتابع مستجداته باستخدام رقم المتابعة السري.</p>
+        </div>
+    </header>
+
+    <main class="py-5">
+        <div class="container">
+            <div class="row g-4">
+                <section class="col-lg-6" aria-labelledby="proposal-submit-heading">
+                    <div class="card shadow-sm border-0 h-100">
+                        <div class="card-body p-4">
+                            <h2 class="h4 fw-bold text-primary mb-3" id="proposal-submit-heading">إرسال مقترح جديد</h2>
+                            <p class="text-muted">لا تشارك معلومات حساسة. سيظهر رقم المتابعة مرة واحدة بعد الإرسال؛ احتفظ به لمراجعة الحالة.</p>
+                            <p id="proposal-draft-notice" class="small text-muted" role="status" aria-live="polite">
+                                المسودات المحفوظة تبقى على هذا الجهاز ولا تُرسل حتى تضغط «إرسال المقترح».
+                            </p>
+                            <div id="proposal-submit-feedback" aria-live="polite"></div>
+                            <form id="proposal-submit-form">
+                                <div class="mb-3">
+                                    <label class="form-label" for="proposal-title">عنوان المقترح</label>
+                                    <input class="form-control" id="proposal-title" name="title" maxlength="255" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label" for="proposal-description">تفاصيل المقترح</label>
+                                    <textarea class="form-control" id="proposal-description" name="description" rows="5" maxlength="5000" required></textarea>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label" for="proposal-name">الاسم (اختياري)</label>
+                                    <input class="form-control" id="proposal-name" name="submitterName" maxlength="120" autocomplete="name">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label" for="proposal-contact">وسيلة تواصل (اختياري)</label>
+                                    <input class="form-control" id="proposal-contact" name="contact" maxlength="255" autocomplete="tel">
+                                    <div class="form-text">لا تُعرض بيانات التواصل للعامة. لاشتراك واتساب استخدم الصيغة الدولية مثل ‎+235XXXXXXXX.</div>
+                                </div>
+                                <div class="form-check mb-3">
+                                    <input class="form-check-input" id="proposal-whatsapp-consent" name="whatsappConsent" type="checkbox">
+                                    <label class="form-check-label" for="proposal-whatsapp-consent">
+                                        أوافق على تلقي تحديثات حالة هذا المقترح عبر واتساب على الرقم أعلاه.
+                                    </label>
+                                </div>
+                                <button class="btn btn-primary" type="submit" id="proposal-submit-button">
+                                    <i class="fas fa-paper-plane me-2" aria-hidden="true"></i>إرسال المقترح
+                                </button>
+                                <div class="d-flex flex-wrap gap-2 mt-3">
+                                    <button class="btn btn-outline-secondary" type="button" id="save-proposal-draft">حفظ مسودة على هذا الجهاز</button>
+                                    <button class="btn btn-outline-secondary" type="button" id="restore-proposal-draft">استعادة المسودة</button>
+                                    <button class="btn btn-outline-danger" type="button" id="clear-proposal-draft">حذف المسودة</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="col-lg-6" aria-labelledby="proposal-track-heading">
+                    <div class="card shadow-sm border-0 h-100">
+                        <div class="card-body p-4">
+                            <h2 class="h4 fw-bold text-primary mb-3" id="proposal-track-heading">متابعة مقترح</h2>
+                            <p class="text-muted">أدخل رقم المتابعة الذي حصلت عليه بعد إرسال المقترح.</p>
+                            <form id="proposal-track-form" class="mb-4">
+                                <label class="form-label" for="proposal-tracking-code">رقم المتابعة</label>
+                                <div class="input-group">
+                                    <input class="form-control" id="proposal-tracking-code" name="trackingCode" required autocomplete="off">
+                                    <button class="btn btn-outline-primary" type="submit">عرض الحالة</button>
+                                </div>
+                            </form>
+                            <div id="proposal-track-result" aria-live="polite"></div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <section class="card shadow-sm border-0 mt-5" aria-labelledby="whatsapp-alerts-heading">
+                <div class="card-body p-4">
+                    <h2 class="h4 fw-bold text-primary mb-2" id="whatsapp-alerts-heading">تنبيهات برلمانية مخصصة عبر واتساب</h2>
+                    <p class="text-muted">اختر الموضوعات واللجان التي تهمك لتصلك مستجداتها. أدخل الرقم بالصيغة الدولية، مثل ‎+235XXXXXXXX.</p>
+                    <div id="whatsapp-subscription-feedback" aria-live="polite"></div>
+                    <form id="whatsapp-subscription-form" class="row g-3">
+                        <div class="col-lg-5">
+                            <label class="form-label" for="whatsapp-subscription-phone">رقم واتساب</label>
+                            <input class="form-control" id="whatsapp-subscription-phone" name="phone" type="tel"
+                                   pattern="\+[1-9][0-9]{7,14}" placeholder="+235XXXXXXXX" autocomplete="tel" required>
+                        </div>
+                        <div class="col-lg-7">
+                            <span class="form-label d-block">أنواع التنبيهات</span>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" id="whatsapp-alert-sessions" name="sessions" type="checkbox" checked>
+                                <label class="form-check-label" for="whatsapp-alert-sessions">الجلسات الجديدة</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" id="whatsapp-alert-documents" name="documents" type="checkbox" checked>
+                                <label class="form-check-label" for="whatsapp-alert-documents">الوثائق الجديدة</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" id="whatsapp-alert-bills" name="bills" type="checkbox">
+                                <label class="form-check-label" for="whatsapp-alert-bills">مشاريع القوانين ومراحلها</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" id="whatsapp-alert-committees" name="committees" type="checkbox">
+                                <label class="form-check-label" for="whatsapp-alert-committees">أخبار اللجان</label>
+                            </div>
+                            <fieldset class="mt-2" id="whatsapp-committee-preferences" hidden>
+                                <legend class="form-label">اختر اللجان (اتركها دون تحديد لتلقي أخبار جميع اللجان)</legend>
+                                <div id="whatsapp-committee-options" class="d-flex flex-wrap gap-3"></div>
+                            </fieldset>
+                        </div>
+                        <div class="col-12">
+                            <div class="form-check">
+                                <input class="form-check-input" id="whatsapp-subscription-consent" name="consent" type="checkbox" required>
+                                <label class="form-check-label" for="whatsapp-subscription-consent">
+                                    أوافق على تلقي هذه التنبيهات عبر واتساب، ويمكنني إلغاء الاشتراك في أي وقت.
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-12 d-flex flex-wrap gap-2">
+                            <button class="btn btn-success" id="whatsapp-subscription-submit" type="submit">اشتراك في التنبيهات</button>
+                            <button class="btn btn-outline-secondary" id="whatsapp-subscription-cancel" type="button" hidden>إلغاء اشتراكي</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="text-center">
+        <div class="container">
+            <p class="mb-0">جميع الحقوق محفوظة &copy; الجمعية الوطنية التشادية</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/members-api.js"></script>
+    <script src="js/committees-data.js"></script>
+    <script src="js/citizen-proposals.js"></script>
+    <script src="js/notifications.js"></script>
+    <script src="js/i18n.js"></script>
+</body>
+</html>

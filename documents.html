@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="مكتبة الوثائق البرلمانية ومحاضر جلسات الجمعية الوطنية التشادية.">
+    <title>مكتبة الوثائق البرلمانية - الجمعية الوطنية التشادية</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div data-site-navigation></div>
+    <script src="js/site-nav.js"></script>
+
+    <header class="page-header">
+        <div class="container">
+            <h1 class="fw-bold">مكتبة الوثائق البرلمانية</h1>
+            <p class="lead mb-0">محاضر الجلسات ومشاريع القوانين والتقارير والوثائق المنشورة.</p>
+        </div>
+    </header>
+
+    <main class="py-5">
+        <div class="container">
+            <div class="row g-3 mb-4">
+                <div class="col-md-8">
+                    <label class="form-label" for="document-search">البحث في الوثائق</label>
+                    <input class="form-control" id="document-search" type="search" placeholder="ابحث بعنوان الوثيقة">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label" for="document-type-filter">نوع الوثيقة</label>
+                    <select class="form-select" id="document-type-filter">
+                        <option value="all">جميع الأنواع</option>
+                        <option value="session_minutes">محاضر الجلسات</option>
+                        <option value="bill">مشاريع القوانين</option>
+                        <option value="report">تقارير</option>
+                        <option value="other">وثائق أخرى</option>
+                    </select>
+                </div>
+            </div>
+            <div id="documents-list" class="row g-4" aria-live="polite">
+                <p class="col-12 text-center text-muted">جارٍ تحميل الوثائق...</p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="text-center">
+        <div class="container">
+            <p class="mb-0">جميع الحقوق محفوظة &copy; الجمعية الوطنية التشادية</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/members-api.js"></script>
+    <script src="js/documents.js"></script>
+    <script src="js/i18n.js"></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أعضاء المجلس - الجمعية الوطنية التشادية</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- شريط التنقل (Navbar) -->
+    <div data-site-navigation></div>
+    <script src="js/site-nav.js"></script>
+
+    <!-- ترويسة الصفحة -->
+    <header class="page-header">
+        <div class="container">
+            <h1 class="fw-bold">أعضاء الجمعية الوطنية</h1>
+            <p class="lead">تعرف على ممثلي الشعب في الدورة التشريعية الحالية</p>
+        </div>
+    </header>
+
+    <!-- قسم قائمة الأعضاء -->
+    <section class="py-5">
+        <div class="container">
+            <!-- شريط البحث والفلترة -->
+            <div class="row mb-4 justify-content-center">
+                <div class="col-lg-8">
+                    <div class="input-group">
+                        <input type="text" id="memberSearchInput" class="form-control" placeholder="ابحث عن عضو بالاسم أو الدائرة...">
+                        <span class="input-group-text"><i class="fas fa-search"></i></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- شبكة الأعضاء -->
+            <div class="row g-4" id="membersGrid">
+                <!-- سيتم إدراج بطاقات الأعضاء هنا بشكل ديناميكي -->
+                <div class="col-12 text-center">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">جاري التحميل...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- التذييل (Footer) -->
+    <footer class="text-center py-4 bg-dark text-white mt-auto">
+        <p class="mb-0">جميع الحقوق محفوظة &copy; 2024 الجمعية الوطنية التشادية</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/members-data.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/members-api.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const membersGrid = document.getElementById('membersGrid');
+            const searchInput = document.getElementById('memberSearchInput');
+            let allMembers = [];
+
+            async function loadMembers() {
+                try {
+                    allMembers = await parliamentApiRequest('/members');
+                } catch (error) {
+                    membersGrid.innerHTML = `<p class="text-center text-danger col-12">${escapeMemberText(error.message)}</p>`;
+                    return;
+                }
+                displayMembers(allMembers);
+            }
+
+            function displayMembers(membersToDisplay) {
+                membersGrid.innerHTML = '';
+                if (membersToDisplay.length === 0) {
+                    membersGrid.innerHTML = '<p class="text-center text-muted col-12">لم يتم العثور على أعضاء يطابقون بحثك.</p>';
+                    return;
+                }
+
+                membersToDisplay.forEach(member => {
+                    const memberCard = `
+                        <div class="col-md-6 col-lg-4 col-xl-3">
+                            <div class="card member-card text-center h-100 card-lift">
+                                <div class="card-body p-4">
+                                    <div class="member-img-container mx-auto">
+                                        <img src="${escapeMemberText(resolveMemberImage(member.image))}" alt="${escapeMemberText(member.name)}" class="img-fluid" loading="lazy">
+                                    </div>
+                                        <h5 class="card-title fw-bold mt-3 mb-1">${escapeMemberText(member.name)}</h5>
+                                        <p class="card-text text-muted small mb-2">${escapeMemberText(member.position)}</p>
+                                    <a href="member-detail.html?id=${member.id}" class="btn btn-sm btn-outline-primary stretched-link mt-2">عرض التفاصيل</a>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    membersGrid.innerHTML += memberCard;
+                });
+            }
+
+            searchInput.addEventListener('input', (e) => {
+                const searchTerm = e.target.value.toLowerCase();
+                const filteredMembers = allMembers.filter(member => 
+                    member.name.toLowerCase().includes(searchTerm) ||
+                    (member.district && member.district.toLowerCase().includes(searchTerm))
+                );
+                displayMembers(filteredMembers);
+            });
+
+            loadMembers();
+        });
+    </script>
+    <script src="js/i18n.js"></script>
+</body>
+</html>

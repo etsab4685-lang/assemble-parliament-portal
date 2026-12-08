@@ -1,0 +1,66 @@
+body {
+    font-family: 'Tajawal', sans-serif;
+    background-color: #001233;
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 3rem 0;
+}
+.results-container {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 3rem;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+.past-results {
+    padding-bottom: 2rem;
+}
+.final-vote-card {
+    color: #212529;
+    text-align: start;
+    border: 0;
+    border-inline-start: 4px solid #ffc107;
+    border-radius: 0.75rem;
+}
+.final-vote-card .progress {
+    height: 0.75rem;
+    margin-top: 0;
+}
+.vote-number {
+    font-size: 5rem;
+    font-weight: 900;
+    line-height: 1;
+}
+.vote-label {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+.progress {
+    height: 1.5rem;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 1rem;
+    margin-top: 2rem;
+}
+.total-votes {
+    font-size: 1.2rem;
+    opacity: 0.7;
+    margin-top: 2rem;
+}
+
+@media (max-width: 575.98px) {
+    body {
+        padding: 1.25rem 0;
+    }
+
+    .results-container {
+        padding: 1.25rem;
+    }
+
+    .vote-number {
+        font-size: 3.5rem;
+    }
+}

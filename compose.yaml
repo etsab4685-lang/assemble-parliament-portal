@@ -1,0 +1,150 @@
+services:
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${DB_NAME:-assemble_db}
+      MYSQL_USER: ${DB_USER:?Set DB_USER in .env}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Set DB_ROOT_PASSWORD in .env}
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./database/parliament_members.sql:/docker-entrypoint-initdb.d/01-parliament-members.sql:ro
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "mysqladmin ping -h 127.0.0.1 -uroot -p\"$$MYSQL_ROOT_PASSWORD\" --silent",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_NAME: ${DB_NAME:-assemble_db}
+      DB_USER: ${DB_USER:?Set DB_USER in .env}
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      APP_SECRET_KEY: ${APP_SECRET_KEY:?Set APP_SECRET_KEY in .env}
+      APP_ENV: ${APP_ENV:-production}
+      PARLIAMENT_SESSION_IDLE_MINUTES: ${PARLIAMENT_SESSION_IDLE_MINUTES:-120}
+      PARLIAMENT_ADMIN_USERNAME: ${PARLIAMENT_ADMIN_USERNAME:?Set PARLIAMENT_ADMIN_USERNAME in .env}
+      PARLIAMENT_ADMIN_PASSWORD: ${PARLIAMENT_ADMIN_PASSWORD:?Set PARLIAMENT_ADMIN_PASSWORD in .env}
+      PARLIAMENT_EDITOR_USERNAME: ${PARLIAMENT_EDITOR_USERNAME:?Set PARLIAMENT_EDITOR_USERNAME in .env}
+      PARLIAMENT_EDITOR_PASSWORD: ${PARLIAMENT_EDITOR_PASSWORD:?Set PARLIAMENT_EDITOR_PASSWORD in .env}
+      PARLIAMENT_ADMIN_EMAIL: ${PARLIAMENT_ADMIN_EMAIL:-}
+      PARLIAMENT_EDITOR_EMAIL: ${PARLIAMENT_EDITOR_EMAIL:-}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_FROM: ${SMTP_FROM:-}
+      SMTP_USERNAME: ${SMTP_USERNAME:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_USE_SSL: ${SMTP_USE_SSL:-false}
+      PARLIAMENT_ALLOWED_ORIGINS: ${PARLIAMENT_ALLOWED_ORIGINS:?Set PARLIAMENT_ALLOWED_ORIGINS in .env}
+      SITE_PUBLIC_URL: ${SITE_PUBLIC_URL:-}
+      WHATSAPP_ACCESS_TOKEN: ${WHATSAPP_ACCESS_TOKEN:-}
+      WHATSAPP_PHONE_NUMBER_ID: ${WHATSAPP_PHONE_NUMBER_ID:-}
+      WHATSAPP_TEMPLATE_NAME: ${WHATSAPP_TEMPLATE_NAME:-parliament_update}
+      WHATSAPP_API_VERSION: ${WHATSAPP_API_VERSION:-v23.0}
+    ports:
+      - "${PARLIAMENT_PORT:-5000}:5000"
+    volumes:
+      - parliament_data:/data
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health', timeout=3)",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+  backup:
+    image: assemble-backup-tools
+    build:
+      context: .
+      dockerfile: scripts/Backup.Dockerfile
+    profiles: ["backups"]
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    entrypoint: ["/usr/local/bin/backup-scheduler.sh"]
+    environment:
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_NAME: ${DB_NAME:-assemble_db}
+      DB_USER: ${DB_USER:?Set DB_USER in .env}
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      BACKUP_DIR: /backups
+      PARLIAMENT_DATA_DIR: /data
+      BACKUP_ENCRYPTION_KEY_FILE: /run/secrets/backup_encryption_key
+    volumes:
+      - parliament_data:/data:ro
+      - ${BACKUP_HOST_DIR:-./backups}:/backups
+    secrets:
+      - backup_encryption_key
+
+  restore_test_db:
+    image: mysql:8.4
+    profiles: ["backups"]
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${RESTORE_DB_PASSWORD:-}
+    tmpfs:
+      - /var/lib/mysql
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "mysqladmin ping -h 127.0.0.1 -uroot -p\"$$MYSQL_ROOT_PASSWORD\" --silent",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+
+  backup_validator:
+    image: assemble-backup-tools
+    build:
+      context: .
+      dockerfile: scripts/Backup.Dockerfile
+    profiles: ["backups"]
+    restart: unless-stopped
+    depends_on:
+      restore_test_db:
+        condition: service_healthy
+    entrypoint: ["/usr/local/bin/backup-validation-scheduler.sh"]
+    environment:
+      BACKUP_DIR: /backups
+      BACKUP_ENCRYPTION_KEY_FILE: /run/secrets/backup_encryption_key
+      RESTORE_DB_HOST: restore_test_db
+      RESTORE_DB_PORT: "3306"
+      RESTORE_DB_USER: root
+      RESTORE_DB_PASSWORD: ${RESTORE_DB_PASSWORD:-}
+    volumes:
+      - ${BACKUP_HOST_DIR:-./backups}:/backups:ro
+    secrets:
+      - backup_encryption_key
+
+volumes:
+  mysql_data:
+  parliament_data:
+
+secrets:
+  backup_encryption_key:
+    file: ${BACKUP_ENCRYPTION_KEY_FILE:-./secrets/backup.key}

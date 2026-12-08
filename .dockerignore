@@ -1,0 +1,27 @@
+.git
+.env
+.env.*
+!.env.example
+venv/
+.venv/
+**/__pycache__/
+*.py[cod]
+*.log
+secret.key
+secrets/
+backups/
+pending_requests/
+approved_profiles/
+primitive_faces/
+account-images/
+member_images/
+uploads/
+face_recognition_models/
+*.db
+*.sqlite
+*.sqlite3
+*.docx
+*.drawio
+file.jpe
+‫مخطط دون اسم‬.png
+img/abdallahmht.jpg

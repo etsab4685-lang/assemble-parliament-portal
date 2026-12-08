@@ -1,0 +1,108 @@
+:root {
+    --chad-blue: #00205b;
+    --chad-yellow: #ffcd00;
+    --chad-red: #c8102e;
+    --second-text-color: #bbbec5;
+}
+
+body {
+    font-family: 'Tajawal', sans-serif;
+    background-color: #f8f9fa;
+    overflow-x: hidden;
+}
+
+:focus-visible {
+    outline: 3px solid #ffcd00;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+.primary-text {
+    color: var(--chad-blue);
+}
+
+.second-text {
+    color: var(--second-text-color);
+}
+
+.secondary-bg {
+    background-color: rgba(255, 205, 0, 0.2); /* Light Yellow */
+}
+
+.btn-primary {
+    background-color: var(--chad-blue);
+    border-color: var(--chad-blue);
+}
+
+.rounded-full {
+    border-radius: 100%;
+}
+
+#wrapper {
+    overflow-x: hidden;
+    background-color: #f8f9fa;
+}
+
+#sidebar-wrapper {
+    min-height: 100vh;
+    margin-right: -15rem;
+    transition: margin 0.25s ease-out;
+}
+
+#sidebar-wrapper .sidebar-heading {
+    padding: 0.875rem 1.25rem;
+    font-size: 1.2rem;
+}
+
+#wrapper.toggled #sidebar-wrapper {
+    margin-right: 0;
+}
+
+#page-content-wrapper {
+    min-width: 100vw;
+}
+
+@media (min-width: 768px) {
+    #sidebar-wrapper {
+        margin-right: 0;
+    }
+    #page-content-wrapper {
+        min-width: 0;
+        width: 100%;
+    }
+    #wrapper.toggled #sidebar-wrapper {
+        margin-right: -15rem;
+    }
+}
+
+.list-group-item {
+    border: none;
+    padding: 20px 30px;
+}
+
+.list-group-item.active {
+    background-color: transparent;
+    color: var(--chad-yellow);
+    font-weight: bold;
+    border-right: 6px solid var(--chad-red);
+}
+
+.improvement-suggestion-card {
+    border-radius: 12px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.improvement-suggestion-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0.5rem 1.25rem rgba(0, 32, 91, 0.12) !important;
+}

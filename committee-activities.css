@@ -1,0 +1,455 @@
+.committee-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 9.5rem 0 4.5rem;
+    color: #fff;
+    background:
+        radial-gradient(ellipse at 12% 15%, rgba(255, 205, 0, 0.2), transparent 34%),
+        linear-gradient(115deg, #001947 0%, #00205b 55%, #123b77 100%);
+}
+
+.committee-hero::after {
+    position: absolute;
+    inset-inline-end: -7rem;
+    bottom: -14rem;
+    width: 30rem;
+    height: 30rem;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 50%;
+    box-shadow: 0 0 0 3rem rgba(255, 255, 255, 0.025), 0 0 0 6rem rgba(255, 255, 255, 0.02);
+    content: "";
+    pointer-events: none;
+}
+
+.committee-hero .container {
+    position: relative;
+    z-index: 1;
+}
+
+.committee-eyebrow,
+.section-kicker {
+    margin-bottom: 0.75rem;
+    font-size: 0.88rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+}
+
+.committee-eyebrow {
+    color: #ffe27a;
+}
+
+.committee-hero h1 {
+    max-width: 46rem;
+    margin-bottom: 0.85rem;
+    font-size: clamp(2.15rem, 5vw, 3.75rem);
+    font-weight: 700;
+}
+
+.committee-hero p:not(.committee-eyebrow) {
+    max-width: 39rem;
+    margin-bottom: 1.6rem;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
+.committee-hero .btn {
+    border: 0;
+    color: var(--chad-blue);
+    font-weight: 700;
+}
+
+.committee-main {
+    min-height: 50vh;
+    background: #f5f7fb;
+}
+
+.committee-overview {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin: -7.25rem 0 4rem;
+    position: relative;
+    z-index: 2;
+}
+
+.committee-overview article {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    column-gap: 0.9rem;
+    padding: 1.2rem 1.4rem;
+    border: 1px solid #e8edf5;
+    border-radius: 1rem;
+    background: #fff;
+    box-shadow: 0 0.6rem 2rem rgba(0, 32, 91, 0.08);
+}
+
+.overview-icon {
+    display: grid;
+    grid-row: span 2;
+    width: 2.8rem;
+    height: 2.8rem;
+    place-items: center;
+    border-radius: 0.8rem;
+    background: #edf3fc;
+    color: var(--chad-blue);
+}
+
+.overview-value {
+    align-self: end;
+    color: var(--chad-blue);
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.overview-label {
+    align-self: start;
+    color: #657187;
+    font-size: 0.86rem;
+}
+
+.committee-section {
+    margin-top: 3.75rem;
+}
+
+.section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: 1.4rem;
+}
+
+.section-kicker {
+    display: block;
+    margin-bottom: 0.25rem;
+    color: #64748b;
+}
+
+.section-heading h2 {
+    margin: 0;
+    color: #14213d;
+    font-size: clamp(1.45rem, 3vw, 1.9rem);
+    font-weight: 700;
+}
+
+.section-heading > p {
+    max-width: 31rem;
+    margin: 0;
+    color: #657187;
+}
+
+.committee-card {
+    padding: 1.45rem;
+    border: 1px solid #e6ebf2;
+    border-radius: 1rem;
+    background: #fff;
+    box-shadow: 0 0.3rem 1.1rem rgba(16, 40, 82, 0.035);
+    transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.committee-card:hover {
+    transform: translateY(-2px);
+    border-color: #cbd7e8;
+    box-shadow: 0 0.8rem 1.8rem rgba(16, 40, 82, 0.08);
+}
+
+.committee-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+}
+
+.committee-icon {
+    display: grid;
+    flex: 0 0 2.8rem;
+    width: 2.8rem;
+    height: 2.8rem;
+    place-items: center;
+    border-radius: 0.8rem;
+    background: #edf3fc;
+    color: var(--chad-blue);
+}
+
+.committee-card h3 {
+    margin: 0;
+    color: #14213d;
+    font-size: 1.08rem;
+    font-weight: 700;
+    line-height: 1.55;
+}
+
+.committee-description {
+    min-height: 3.2rem;
+    margin: 1rem 0;
+    color: #657187;
+    line-height: 1.75;
+}
+
+.committee-members {
+    border-top: 1px solid #edf0f5;
+    padding-top: 0.8rem;
+    color: #34425a;
+}
+
+.committee-members summary {
+    color: var(--chad-blue);
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.committee-member-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin: 0.8rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.committee-member-list li {
+    padding: 0.32rem 0.65rem;
+    border-radius: 99px;
+    background: #f1f4f8;
+    color: #475569;
+    font-size: 0.85rem;
+}
+
+.committee-members-empty {
+    margin: 0;
+    border-top: 1px solid #edf0f5;
+    padding-top: 0.8rem;
+    color: #7a8495;
+    font-size: 0.87rem;
+}
+
+.activity-heading {
+    align-items: center;
+}
+
+.activity-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+}
+
+.activity-filters .form-select {
+    width: auto;
+    min-width: 11rem;
+    border-color: #dce3ed;
+    border-radius: 0.65rem;
+    background-color: #fff;
+}
+
+.activity-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.activity-card {
+    padding: 1.35rem 1.45rem;
+    border: 1px solid #e6ebf2;
+    border-inline-start: 3px solid #c8102e;
+    border-radius: 0.9rem;
+    background: #fff;
+    box-shadow: 0 0.3rem 1.1rem rgba(16, 40, 82, 0.035);
+}
+
+.activity-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+    color: #64748b;
+    font-size: 0.85rem;
+}
+
+.activity-badge {
+    padding: 0.32rem 0.68rem;
+    border-radius: 99px;
+    font-weight: 700;
+}
+
+.activity-badge-meeting {
+    background: #e8f3ff;
+    color: #14549a;
+}
+
+.activity-badge-report {
+    background: #e9f6ef;
+    color: #17613a;
+}
+
+.activity-committee {
+    margin-bottom: 0.35rem;
+    color: #68758a;
+    font-size: 0.88rem;
+}
+
+.activity-title {
+    margin-bottom: 0.65rem;
+    color: #14213d;
+    font-size: 1.12rem;
+    font-weight: 700;
+    line-height: 1.6;
+}
+
+.activity-description {
+    margin: 0;
+    color: #59677d;
+    line-height: 1.8;
+    white-space: pre-line;
+}
+
+.activity-document-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-top: 1rem;
+    color: var(--chad-blue);
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.activity-document-link:hover {
+    text-decoration: underline;
+}
+
+.activity-empty {
+    grid-column: 1 / -1;
+    padding: 3rem 1rem;
+    border: 1px dashed #cbd5e1;
+    border-radius: 1rem;
+    background: rgba(255, 255, 255, 0.72);
+    color: #657187;
+    text-align: center;
+}
+
+.activity-empty > i {
+    margin-bottom: 0.85rem;
+    color: #91a0b5;
+    font-size: 2rem;
+}
+
+.activity-empty h3 {
+    color: #34425a;
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.activity-empty p {
+    margin: 0;
+}
+
+.publish-panel {
+    margin-top: 3rem;
+    border: 1px solid #dfe6ef;
+    border-radius: 1rem;
+    background: #fff;
+}
+
+.publish-panel summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.1rem 1.35rem;
+    color: var(--chad-blue);
+    cursor: pointer;
+    font-weight: 700;
+    list-style: none;
+}
+
+.publish-panel summary::-webkit-details-marker {
+    display: none;
+}
+
+.publish-panel summary i {
+    margin-inline-end: 0.5rem;
+}
+
+.publish-hint {
+    color: #718096;
+    font-size: 0.85rem;
+    font-weight: 400;
+}
+
+.publish-content {
+    padding: 0 1.35rem 1.35rem;
+}
+
+.publish-content h2 {
+    margin-bottom: 1rem;
+    color: #14213d;
+}
+
+@media (max-width: 767.98px) {
+    .committee-hero {
+        padding: 7.5rem 0 4rem;
+    }
+
+    .committee-overview {
+        gap: 0.55rem;
+        margin-top: -2.5rem;
+        margin-bottom: 3rem;
+    }
+
+    .committee-overview article {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        gap: 0.25rem;
+        padding: 0.85rem 0.4rem;
+        text-align: center;
+    }
+
+    .overview-icon {
+        grid-row: auto;
+        width: 2.35rem;
+        height: 2.35rem;
+        margin-bottom: 0.3rem;
+    }
+
+    .overview-value {
+        font-size: 1.2rem;
+    }
+
+    .overview-label {
+        font-size: 0.72rem;
+        line-height: 1.4;
+    }
+
+    .committee-section {
+        margin-top: 2.75rem;
+    }
+
+    .section-heading,
+    .activity-heading {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 0.85rem;
+    }
+
+    .activity-filters .form-select {
+        flex: 1 1 9rem;
+        min-width: 0;
+    }
+
+    .activity-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .committee-description {
+        min-height: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .committee-card {
+        transition: none;
+    }
+}

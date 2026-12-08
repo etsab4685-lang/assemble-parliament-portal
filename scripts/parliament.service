@@ -1,0 +1,13 @@
+[Unit]
+Description=Assemble Parliament Web and Face Authentication Server
+After=network.target mariadb.service
+
+[Service]
+Type=simple
+WorkingDirectory=/home/kill/Desktop/Assemble-main
+ExecStart=/home/kill/Desktop/Assemble-main/.venv/bin/gunicorn --bind 127.0.0.1:5000 --workers 1 --threads 4 --timeout 120 --access-logfile - --error-logfile - wsgi:app
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

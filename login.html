@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول - لوحة التحكم</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-page-body">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-12 col-sm-10 col-md-9 col-lg-8 col-xl-7">
+                <div id="login-container">
+                    <!-- قسم تسجيل الدخول بالوجه -->
+                    <div class="card login-card" id="faceAuthCard">
+                        <div class="login-header">
+                            <h3 class="fw-bold mb-0">تسجيل الدخول بصورة الوجه</h3>
+                            <p class="small mb-0 opacity-75">تعمل الكاميرا بعد موافقتك للتحقق من هوية عضو البرلمان</p>
+                        </div>
+                        <div class="card-body p-4 text-center">
+                            <div id="verificationServerStatus" class="alert alert-secondary py-2 small text-start" role="status" aria-live="polite">
+                                جارٍ فحص اتصال خادم التحقق...
+                            </div>
+                            <div class="mb-3">
+                                <div id="cameraPreview" class="camera-preview d-none">
+                                    <video id="faceCamera" class="w-100 rounded" autoplay muted playsinline aria-label="معاينة الكاميرا"></video>
+                                    <div class="face-guide-overlay" aria-hidden="true"><span></span></div>
+                                </div>
+                                <img id="faceSnapshot" class="img-fluid rounded d-none mt-2" alt="الصورة الملتقطة للتحقق">
+                                <p id="cameraGuidance" class="small text-muted mt-2 mb-0" role="status" aria-live="polite">
+                                    ضع وجهك في وسط الإطار، وانظر إلى الكاميرا، واختر مكاناً مضاءً من الأمام.
+                                </p>
+                                <button type="button" id="startFaceCamera" class="btn btn-outline-primary w-100 mt-2">تشغيل الكاميرا</button>
+                                <button type="button" id="captureFaceImage" class="btn btn-primary w-100 mt-2 d-none" disabled>التقاط صورة للتحقق</button>
+                            </div>
+                            <div class="mb-3 text-start">
+                                <label for="profileFullName" class="form-label">الاسم الكامل كما هو مسجل في قائمة الأعضاء</label>
+                                <input id="profileFullName" class="form-control" maxlength="120" autocomplete="name" placeholder="اختياري — يمكن للمسؤول كتابة الاسم والموافقة">
+                            </div>
+                            <div class="form-check text-start mb-3">
+                                <input class="form-check-input" type="checkbox" id="faceConsent">
+                                <label class="form-check-label small" for="faceConsent">
+                                    أوافق على تشغيل الكاميرا والتقاط صورة واحدة وإرسالها للتحقق من هويتي. لا تُرسل الصورة قبل ضغطي على «التحقق من الصورة». إذا لم تكن بصمتي مسجلة، تُحفظ الصورة مشفرة للمراجعة وتحذف تلقائياً بعد 30 يوماً؛ يعمل التنظيف يومياً، ويشمل ذلك طلب التصويت المعلق المرتبط بالصورة. إذا تم تسجيل وجهي، تُحفظ بصمتي وصورتي مشفرتين ما دام الحساب قائماً. يمكنني طلب حذفهما من «خصوصية بيانات الوجه» في لوحة التحكم.
+                                </label>
+                            </div>
+                            <p id="face-status-msg" class="text-muted small" role="status" aria-live="polite">وافق على استخدام الكاميرا ثم شغّلها. لن تُرسل الصورة قبل ضغط زر التحقق وكتابة الاسم.</p>
+                            <button type="button" id="cancelFaceRequest" class="btn btn-outline-danger w-100 mt-2 d-none">إلغاء طلب تسجيل الوجه المعلق</button>
+                            <button type="button" id="pythonAuthBtn" class="btn btn-primary w-100 mt-2" disabled>جارٍ انتظار الكاميرا والبيانات</button>
+                            <button type="button" id="sendFaceReviewButton" class="btn btn-outline-warning w-100 mt-2 d-none">إرسال الصورة للمراجعة من المسؤول</button>
+                            <button type="button" id="switchToManual" class="btn btn-outline-secondary w-100 mt-2">الدخول بواسطة كلمة المرور</button>
+                        </div>
+                    </div>
+
+                    <div class="card login-card d-none" id="loginCard">
+                        <div class="login-header">
+                            <h3 class="fw-bold mb-0">تسجيل الدخول</h3>
+                            <p class="small mb-0 opacity-75">لوحة تحكم الجمعية الوطنية</p>
+                        </div>
+                        <div class="card-body p-4">
+                            <form id="loginForm">
+                                <div class="mb-3">
+                                    <label class="form-label">اسم المستخدم</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-user"></i></span>
+                                        <input type="text" class="form-control" id="username" required>
+                                    </div>
+                                </div>
+                                <div class="mb-4">
+                                    <label class="form-label">كلمة المرور</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                                        <input type="password" class="form-control" id="password" required>
+                                    </div>
+                                </div>
+                                <div class="d-grid">
+                                    <button type="submit" class="btn btn-login btn-lg">دخول</button>
+                                </div>
+                                <div id="errorMessage" class="alert alert-danger mt-3 d-none text-center small">
+                                    بيانات الدخول غير صحيحة
+                                </div>
+                            </form>
+                            <form id="twoFactorForm" class="d-none mt-3">
+                                <div class="mb-3">
+                                    <label class="form-label" for="twoFactorCode">رمز التحقق المرسل إلى بريد الإدارة</label>
+                                    <input type="text" class="form-control" id="twoFactorCode" inputmode="numeric"
+                                           autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required>
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100">تأكيد الرمز</button>
+                                <button type="button" class="btn btn-link w-100" id="cancelTwoFactor">العودة لتسجيل الدخول</button>
+                                <div id="twoFactorDevelopmentCode" class="alert alert-info mt-3 d-none" role="status"></div>
+                                <div id="twoFactorError" class="alert alert-danger mt-3 d-none" role="alert"></div>
+                            </form>
+                            <div class="text-center mt-3">
+                                <a href="#" id="switchToRegister" class="text-muted small text-decoration-none">ليس لديك حساب؟ تسجيل جديد</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card login-card d-none" id="registerCard">
+                        <div class="login-header">
+                            <h3 class="fw-bold mb-0">إنشاء حساب جديد</h3>
+                            <p class="small mb-0 opacity-75">لوحة تحكم الجمعية الوطنية</p>
+                        </div>
+                        <div class="card-body p-4">
+                            <form id="registerForm">
+                                <div class="mb-3">
+                                    <label class="form-label" for="registerAccountType">نوع الحساب</label>
+                                    <select class="form-select" id="registerAccountType" required>
+                                        <option value="employee">موظف عادي — صلاحيات محدودة ولا يحق له التصويت</option>
+                                        <option value="member">عضو برلماني — يرفع صورته عند التصويت لمراجعة المسؤول</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3 d-none" id="registerMemberNameGroup">
+                                    <label class="form-label" for="registerFullName">الاسم الكامل كما هو مسجل في قائمة النواب</label>
+                                    <input type="text" class="form-control" id="registerFullName" maxlength="120" autocomplete="name" placeholder="اختياري">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label" for="registerUsername">اسم المستخدم</label>
+                                    <input type="text" class="form-control" id="registerUsername" maxlength="120" autocomplete="username" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label" for="registerPassword">كلمة المرور (10 أحرف على الأقل)</label>
+                                    <input type="password" class="form-control" id="registerPassword" minlength="10" maxlength="256" autocomplete="new-password" required>
+                                </div>
+                                <div class="mb-4">
+                                    <label class="form-label" for="registerConfirmPassword">تأكيد كلمة المرور</label>
+                                    <input type="password" class="form-control" id="registerConfirmPassword" minlength="10" maxlength="256" autocomplete="new-password" required>
+                                </div>
+                                <div class="d-grid">
+                                    <button type="submit" class="btn btn-login btn-lg">تسجيل</button>
+                                </div>
+                                <div id="registerErrorMessage" class="alert alert-danger mt-3 d-none text-center small"></div>
+                                <div id="registerSuccessMessage" class="alert alert-success mt-3 d-none text-center small"></div>
+                            </form>
+                            <div class="text-center mt-3">
+                                <a href="#" id="switchToLogin" class="text-muted small text-decoration-none">لديك حساب بالفعل؟ تسجيل الدخول</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center mt-4">
+                    <a href="index.html" class="text-muted small text-decoration-none"><i class="fas fa-arrow-right me-1"></i> العودة للصفحة الرئيسية</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- تضمين مكتبة فيسبوك لعرض التحديثات الحية من صفحة الجمعية -->
+    <div id="fb-root"></div>
+    <script async defer crossorigin="anonymous" src="https://connect.facebook.net/ar_AR/sdk.js#xfbml=1&version=v18.0"></script>
+
+    <script src="js/utils.js"></script>
+    <script src="js/members-data.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/members-api.js"></script>
+    <script src="js/admin.js"></script>
+    
+    <script>
+        const faceCamera = document.getElementById('faceCamera');
+        const faceSnapshot = document.getElementById('faceSnapshot');
+        const faceConsent = document.getElementById('faceConsent');
+        const profileFullName = document.getElementById('profileFullName');
+        const faceStatus = document.getElementById('face-status-msg');
+        const submitFaceButton = document.getElementById('pythonAuthBtn');
+        const sendFaceReviewButton = document.getElementById('sendFaceReviewButton');
+        const captureFaceButton = document.getElementById('captureFaceImage');
+        const startFaceButton = document.getElementById('startFaceCamera');
+        const cancelFaceRequestButton = document.getElementById('cancelFaceRequest');
+        const cameraPreview = document.getElementById('cameraPreview');
+        const cameraGuidance = document.getElementById('cameraGuidance');
+        const serverStatus = document.getElementById('verificationServerStatus');
+        let faceCameraStream = null;
+        let capturedFaceImage = null;
+        let pendingFaceRequestId = null;
+        let requestInProgress = false;
+        let requestComplete = false;
+        let guidanceTimer = null;
+        let faceDetector = null;
+
+        function stopFaceCamera() {
+            if (faceCameraStream) {
+                faceCameraStream.getTracks().forEach(track => track.stop());
+                faceCameraStream = null;
+            }
+            faceCamera.srcObject = null;
+            startFaceButton.disabled = false;
+            startFaceButton.textContent = 'تشغيل الكاميرا';
+            captureFaceButton.disabled = true;
+            captureFaceButton.classList.add('d-none');
+            cameraPreview.classList.add('d-none');
+            if (guidanceTimer !== null) {
+                clearInterval(guidanceTimer);
+                guidanceTimer = null;
+            }
+        }
+
+        function updateFaceButton() {
+            const ready = Boolean(capturedFaceImage && faceConsent.checked);
+            submitFaceButton.disabled = !ready || requestInProgress || requestComplete;
+            sendFaceReviewButton.disabled = !ready || requestInProgress || requestComplete;
+            sendFaceReviewButton.classList.toggle('d-none', !capturedFaceImage);
+            submitFaceButton.textContent = requestInProgress
+                ? 'جارٍ التحقق...'
+                : requestComplete ? 'تم إرسال الطلب' : 'التحقق من الصورة';
+        }
+
+        async function sendFaceForReview() {
+            if (requestInProgress || requestComplete) return;
+            const fullName = profileFullName.value.trim();
+            if (!capturedFaceImage || !faceConsent.checked) {
+                updateFaceButton();
+                return;
+            }
+            requestInProgress = true;
+            updateFaceButton();
+            sendFaceReviewButton.textContent = 'جارٍ إرسال الصورة للمراجعة...';
+            faceStatus.innerText = 'جارٍ إرسال الصورة مشفرة للمسؤول...';
+            faceStatus.className = 'text-primary small';
+            try {
+                const response = await fetch(`${PARLIAMENT_API_URL}/face-enrollment-requests`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        image: capturedFaceImage,
+                        consent: true,
+                        profile: {
+                            full_name: fullName
+                        }
+                    })
+                });
+                const result = await response.json().catch(() => null);
+                if (!response.ok) throw new Error(result?.message || `تعذر الإرسال (HTTP ${response.status}).`);
+                requestComplete = true;
+                pendingFaceRequestId = result.requestId;
+                cancelFaceRequestButton.classList.remove('d-none');
+                sendFaceReviewButton.textContent = 'تم إرسال الصورة للمراجعة';
+                faceStatus.innerText = fullName
+                    ? `تم إرسال الصورة للمراجعة بالاسم «${fullName}». يمكن للمسؤول تعديله والموافقة.`
+                    : 'تم إرسال الصورة للمراجعة. يمكن للمسؤول كتابة الاسم أو تعديله والموافقة.';
+                faceStatus.className = 'text-success fw-bold small';
+            } catch (error) {
+                faceStatus.innerText = error.message || 'تعذر إرسال الصورة للمراجعة.';
+                faceStatus.className = 'text-danger small';
+            } finally {
+                requestInProgress = false;
+                sendFaceReviewButton.textContent = 'إرسال الصورة للمراجعة من المسؤول';
+                updateFaceButton();
+            }
+        }
+
+        async function sendFaceForVerification() {
+            if (requestInProgress || requestComplete) return;
+            const fullName = profileFullName.value.trim();
+            if (!capturedFaceImage || !faceConsent.checked) {
+                updateFaceButton();
+                return;
+            }
+
+            requestInProgress = true;
+            updateFaceButton();
+            faceStatus.innerText = 'جارٍ إرسال الصورة للتحقق من البصمة...';
+            faceStatus.className = 'text-primary small';
+
+            try {
+                const response = await fetch(`${PARLIAMENT_API_URL}/verify_face`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        image: capturedFaceImage,
+                        consent: faceConsent.checked,
+                        profile: {
+                            full_name: fullName
+                        }
+                    })
+                });
+                const result = await response.json().catch(() => null);
+                if (!response.ok) {
+                    throw new Error(result?.message || `رفض الخادم الطلب (HTTP ${response.status}).`);
+                }
+                if (!result || typeof result.status !== 'string') {
+                    throw new Error('استجابة خادم المصادقة غير متوافقة.');
+                }
+
+                if (result.status === 'success') {
+                    if (
+                        typeof result.token !== 'string'
+                        || typeof result.username !== 'string'
+                        || result.role !== 'member'
+                        || !Number.isInteger(result.memberId)
+                    ) {
+                        throw new Error('استجابة خادم المصادقة لا تحتوي على هوية مستخدم صالحة.');
+                    }
+                    requestComplete = true;
+                    faceStatus.innerText = `تم التحقق من ${result.username}. جارٍ الدخول...`;
+                    faceStatus.className = 'text-success fw-bold small';
+                    setTimeout(() => {
+                        sessionStorage.setItem('parliamentToken', result.token);
+                        sessionStorage.setItem('isLoggedIn', 'true');
+                        sessionStorage.setItem('username', result.username);
+                        sessionStorage.setItem('userRole', result.role);
+                        sessionStorage.setItem('memberId', String(result.memberId));
+                        sessionStorage.setItem('userImage', '');
+                        window.location.href = 'admin.html';
+                    }, 800);
+                } else if (result.status === 'pending') {
+                    requestComplete = true;
+                    pendingFaceRequestId = result.request_id;
+                    cancelFaceRequestButton.classList.toggle('d-none', !pendingFaceRequestId);
+                    faceStatus.innerText = 'هذه البصمة غير مسجلة. حُفظ طلبها مشفراً للمراجعة، وسيُحذف تلقائياً بعد 30 يوماً. يمكنك إلغاء الطلب الآن.';
+                    faceStatus.className = 'text-warning fw-bold small';
+                } else {
+                    throw new Error(result.message || 'تعذر التحقق من الوجه.');
+                }
+            } catch (error) {
+                faceStatus.innerText = error instanceof TypeError
+                    ? 'تعذر الاتصال بخادم التحقق. تأكد من تشغيل الخادم، وفتح الموقع عبر localhost أو HTTPS، وإضافة عنوانه إلى PARLIAMENT_ALLOWED_ORIGINS.'
+                    : error.message;
+                faceStatus.className = 'text-danger small';
+                checkVerificationServer();
+            } finally {
+                requestInProgress = false;
+                updateFaceButton();
+            }
+        }
+
+        async function startFaceCamera() {
+            if (!faceConsent.checked) {
+                faceStatus.innerText = 'وافق على استخدام الكاميرا أولاً.';
+                faceStatus.className = 'text-warning small';
+                return;
+            }
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                faceStatus.innerText = window.isSecureContext
+                    ? 'هذا المتصفح لا يتيح الوصول إلى الكاميرا. جرّب متصفحًا حديثًا.'
+                    : 'يلزم فتح الموقع عبر HTTPS أو localhost لاستخدام الكاميرا.';
+                faceStatus.className = 'text-danger small';
+                return;
+            }
+            try {
+                stopFaceCamera();
+                startFaceButton.disabled = true;
+                capturedFaceImage = null;
+                faceSnapshot.classList.add('d-none');
+                updateFaceButton();
+                faceStatus.innerText = 'بانتظار إذن الكاميرا...';
+                faceStatus.className = 'text-primary small';
+                faceCameraStream = await navigator.mediaDevices.getUserMedia({
+                    video: { facingMode: { ideal: 'user' } },
+                    audio: false
+                });
+                faceCamera.srcObject = faceCameraStream;
+                cameraPreview.classList.remove('d-none');
+                await faceCamera.play();
+                if (faceCamera.readyState < HTMLMediaElement.HAVE_CURRENT_DATA) {
+                    await new Promise((resolve, reject) => {
+                        const timeout = setTimeout(() => {
+                            reject(new Error('لم تصل صورة الكاميرا. أغلق التطبيقات الأخرى التي تستخدمها ثم أعد المحاولة.'));
+                        }, 8000);
+                        faceCamera.addEventListener('loadeddata', () => {
+                            clearTimeout(timeout);
+                            resolve();
+                        }, { once: true });
+                        faceCamera.addEventListener('error', () => {
+                            clearTimeout(timeout);
+                            reject(new Error('تعذر عرض صورة الكاميرا.'));
+                        }, { once: true });
+                    });
+                }
+                if (!faceCamera.videoWidth || !faceCamera.videoHeight) {
+                    throw new Error('لم تصل صورة الكاميرا بعد. حاول إعادة تشغيلها.');
+                }
+                captureFaceButton.disabled = false;
+                captureFaceButton.classList.remove('d-none');
+                startFaceButton.textContent = 'الكاميرا تعمل';
+                faceStatus.innerText = 'الكاميرا تعمل. ضع وجهك داخل الإطار ثم اضغط «التقاط صورة للتحقق».';
+                faceStatus.className = 'text-primary small';
+                startCameraGuidance();
+            } catch (error) {
+                stopFaceCamera();
+                if (error.name === 'NotAllowedError' || error.name === 'SecurityError') {
+                    faceStatus.innerText = 'رفض المتصفح إذن الكاميرا. اسمح باستخدامها من إعدادات الموقع، ثم أعد تحميل الصفحة وحاول مجددًا.';
+                } else if (error.name === 'NotFoundError' || error.name === 'OverconstrainedError') {
+                    faceStatus.innerText = 'لم يتم العثور على كاميرا متاحة. وصّل كاميرا أو اختر جهازًا آخر ثم أعد المحاولة.';
+                } else if (error.name === 'NotReadableError' || error.name === 'AbortError') {
+                    faceStatus.innerText = 'تعذر فتح الكاميرا؛ قد تكون مستخدمة في تطبيق آخر. أغلق التطبيقات الأخرى وحاول مجددًا.';
+                } else {
+                    faceStatus.innerText = error.message || 'تعذر تشغيل الكاميرا.';
+                }
+                faceStatus.className = 'text-danger small';
+            }
+        }
+
+        faceConsent.addEventListener('change', () => {
+            if (!faceConsent.checked) {
+                stopFaceCamera();
+                capturedFaceImage = null;
+                faceSnapshot.classList.add('d-none');
+                faceStatus.innerText = 'وافق على استخدام الكاميرا لإكمال تسجيل الدخول.';
+                faceStatus.className = 'text-muted small';
+                updateFaceButton();
+            }
+        });
+        profileFullName.addEventListener('input', updateFaceButton);
+        submitFaceButton.addEventListener('click', sendFaceForVerification);
+        sendFaceReviewButton.addEventListener('click', sendFaceForReview);
+        startFaceButton.addEventListener('click', startFaceCamera);
+        captureFaceButton.addEventListener('click', () => {
+            if (!faceCameraStream || !faceCamera.videoWidth || !faceCamera.videoHeight) {
+                faceStatus.innerText = 'الكاميرا غير جاهزة. اضغط «تشغيل الكاميرا» ثم حاول مجددًا.';
+                faceStatus.className = 'text-danger small';
+                return;
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = faceCamera.videoWidth;
+            canvas.height = faceCamera.videoHeight;
+            const context = canvas.getContext('2d');
+            if (!context) {
+                faceStatus.innerText = 'تعذر التقاط صورة من الكاميرا.';
+                faceStatus.className = 'text-danger small';
+                return;
+            }
+            context.drawImage(faceCamera, 0, 0, canvas.width, canvas.height);
+            capturedFaceImage = canvas.toDataURL('image/jpeg', 0.9);
+            faceSnapshot.src = capturedFaceImage;
+            faceSnapshot.classList.remove('d-none');
+            stopFaceCamera();
+            cameraGuidance.innerText = 'تم التقاط الصورة. راجعها؛ يمكنك إعادة الالتقاط قبل إرسالها.';
+            faceStatus.innerText = profileFullName.value.trim()
+                ? 'تم التقاط الصورة. اضغط «التحقق من الصورة» لإرسالها.'
+                : 'تم التقاط الصورة. يمكن إرسالها للمراجعة الآن، أو كتابة اسم واستخدام التحقق.';
+            faceStatus.className = 'text-muted small';
+            startFaceButton.textContent = 'إعادة التقاط الصورة';
+            sendFaceReviewButton.classList.remove('d-none');
+            sendFaceReviewButton.disabled = false;
+            updateFaceButton();
+        });
+        cancelFaceRequestButton.addEventListener('click', async () => {
+            if (!pendingFaceRequestId || requestInProgress) return;
+            if (!window.confirm('سيُحذف طلب تسجيل الوجه وصورته المشفرة نهائياً. هل تريد المتابعة؟')) return;
+            cancelFaceRequestButton.disabled = true;
+            try {
+                const response = await fetch(
+                    `${PARLIAMENT_API_URL}/face-enrollment-requests/${encodeURIComponent(pendingFaceRequestId)}`,
+                    { method: 'DELETE' }
+                );
+                const result = await response.json().catch(() => ({}));
+                if (!response.ok) throw new Error(result.message || `تعذر إلغاء الطلب (${response.status}).`);
+                pendingFaceRequestId = null;
+                requestComplete = false;
+                capturedFaceImage = null;
+                faceSnapshot.classList.add('d-none');
+                cancelFaceRequestButton.classList.add('d-none');
+                faceConsent.checked = false;
+                faceStatus.innerText = 'تم حذف الطلب والصورة المعلقة.';
+                faceStatus.className = 'text-success small';
+                cameraGuidance.innerText = 'ضع وجهك في وسط الإطار، وانظر إلى الكاميرا، واختر مكاناً مضاءً من الأمام.';
+                updateFaceButton();
+            } catch (error) {
+                faceStatus.innerText = error.message || 'تعذر إلغاء طلب الوجه.';
+                faceStatus.className = 'text-danger small';
+            } finally {
+                cancelFaceRequestButton.disabled = false;
+            }
+        });
+        window.addEventListener('pagehide', stopFaceCamera);
+        faceStatus.innerText = 'وافق على استخدام الكاميرا، ثم اضغط «تشغيل الكاميرا».';
+
+        async function checkVerificationServer() {
+            const controller = new AbortController();
+            const timeout = setTimeout(() => controller.abort(), 4000);
+            serverStatus.className = 'alert alert-secondary py-2 small text-start';
+            serverStatus.innerText = 'جارٍ فحص اتصال خادم التحقق...';
+            try {
+                const response = await fetch(`${PARLIAMENT_API_URL}/health`, {
+                    signal: controller.signal,
+                    cache: 'no-store'
+                });
+                const result = await response.json().catch(() => ({}));
+                if (!response.ok || result.status !== 'ok') {
+                    throw new Error(result.message || 'الخادم أو قاعدة البيانات غير جاهزين.');
+                }
+                serverStatus.className = 'alert alert-success py-2 small text-start';
+                serverStatus.innerText = 'خادم التحقق وقاعدة البيانات متصلان.';
+            } catch (error) {
+                serverStatus.className = 'alert alert-danger py-2 small text-start';
+                serverStatus.innerText = error.name === 'AbortError'
+                    ? 'انتهت مهلة الاتصال بخادم التحقق. تأكد من تشغيله على العنوان المضبوط.'
+                    : 'خادم التحقق غير متاح أو أن عنوان الصفحة غير مسموح في PARLIAMENT_ALLOWED_ORIGINS.';
+            } finally {
+                clearTimeout(timeout);
+            }
+        }
+
+        function startCameraGuidance() {
+            if (guidanceTimer !== null) clearInterval(guidanceTimer);
+            if ('FaceDetector' in window) {
+                try {
+                    faceDetector = new FaceDetector({ fastMode: true, maxDetectedFaces: 2 });
+                } catch (error) {
+                    faceDetector = null;
+                }
+            }
+
+            const sampleCanvas = document.createElement('canvas');
+            sampleCanvas.width = 160;
+            sampleCanvas.height = 120;
+            const context = sampleCanvas.getContext('2d', { willReadFrequently: true });
+            guidanceTimer = setInterval(async () => {
+                if (!faceCameraStream || !faceCamera.videoWidth || !context) return;
+                try {
+                    context.drawImage(faceCamera, 0, 0, sampleCanvas.width, sampleCanvas.height);
+                    const pixels = context.getImageData(0, 0, sampleCanvas.width, sampleCanvas.height).data;
+                    let brightness = 0;
+                    const gray = new Float32Array(sampleCanvas.width * sampleCanvas.height);
+                    for (let pixel = 0, index = 0; pixel < gray.length; pixel++, index += 4) {
+                        gray[pixel] = 0.299 * pixels[index] + 0.587 * pixels[index + 1] + 0.114 * pixels[index + 2];
+                        brightness += gray[pixel];
+                    }
+                    brightness /= gray.length;
+
+                    let laplacian = 0;
+                    let laplacianSquared = 0;
+                    let samples = 0;
+                    for (let y = 1; y < sampleCanvas.height - 1; y += 2) {
+                        for (let x = 1; x < sampleCanvas.width - 1; x += 2) {
+                            const index = y * sampleCanvas.width + x;
+                            const value = gray[index - sampleCanvas.width] + gray[index + sampleCanvas.width]
+                                + gray[index - 1] + gray[index + 1] - 4 * gray[index];
+                            laplacian += value;
+                            laplacianSquared += value * value;
+                            samples++;
+                        }
+                    }
+                    const sharpness = laplacianSquared / samples - (laplacian / samples) ** 2;
+                    if (brightness < 45) {
+                        cameraGuidance.innerText = 'الإضاءة ضعيفة؛ واجه مصدراً للضوء وتجنب أن تكون النافذة خلفك.';
+                        cameraGuidance.className = 'small text-warning mt-2 mb-0';
+                        captureFaceButton.disabled = true;
+                        return;
+                    }
+                    if (sharpness < 55) {
+                        cameraGuidance.innerText = 'الصورة تبدو غير واضحة؛ ثبّت الهاتف وامسح عدسة الكاميرا.';
+                        cameraGuidance.className = 'small text-warning mt-2 mb-0';
+                        captureFaceButton.disabled = true;
+                        return;
+                    }
+                    if (faceDetector) {
+                        const faces = await faceDetector.detect(faceCamera);
+                        if (faces.length !== 1) {
+                            cameraGuidance.innerText = faces.length
+                                ? 'يجب أن يظهر وجه واحد فقط داخل الإطار.'
+                                : 'لم يُكتشف وجه؛ اقترب من الكاميرا وضع وجهك داخل الإطار.';
+                            cameraGuidance.className = 'small text-warning mt-2 mb-0';
+                            captureFaceButton.disabled = true;
+                            return;
+                        }
+                        const box = faces[0].boundingBox;
+                        const centerX = (box.x + box.width / 2) / faceCamera.videoWidth;
+                        const centerY = (box.y + box.height / 2) / faceCamera.videoHeight;
+                        if (centerX < 0.3 || centerX > 0.7 || centerY < 0.2 || centerY > 0.8) {
+                            cameraGuidance.innerText = 'حرّك وجهك إلى وسط الإطار.';
+                            cameraGuidance.className = 'small text-warning mt-2 mb-0';
+                            captureFaceButton.disabled = true;
+                            return;
+                        }
+                    }
+                    captureFaceButton.disabled = false;
+                    cameraGuidance.innerText = faceDetector
+                        ? 'الصورة واضحة والوجه في الإطار. يمكنك الالتقاط.'
+                        : 'الإضاءة والوضوح مناسبان. ضع وجهك داخل الإطار ثم التقط الصورة.';
+                    cameraGuidance.className = 'small text-success mt-2 mb-0';
+                } catch (error) {
+                    cameraGuidance.innerText = 'ضع وجهك في وسط الإطار وتأكد من وضوح الصورة والإضاءة.';
+                    cameraGuidance.className = 'small text-muted mt-2 mb-0';
+                }
+            }, 1200);
+        }
+
+        checkVerificationServer();
+        setInterval(checkVerificationServer, 30000);
+        faceConsent.checked = true;
+        updateFaceButton();
+        window.addEventListener('load', () => {
+            window.setTimeout(startFaceCamera, 350);
+        }, { once: true });
+        if (navigator.permissions?.query) {
+            navigator.permissions.query({ name: 'camera' }).then(permission => {
+                if (permission.state === 'denied') {
+                    faceStatus.innerText = 'إذن الكاميرا محظور في المتصفح. افتح إعدادات الموقع بجوار شريط العنوان، واجعل الكاميرا «سماح»، ثم أعد تحميل الصفحة.';
+                    faceStatus.className = 'text-danger small';
+                }
+            }).catch(() => {});
+        }
+    </script>
+</body>
+</html>
