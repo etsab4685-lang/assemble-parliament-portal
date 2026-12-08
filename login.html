@@ -154,7 +154,12 @@
 
     <script src="js/utils.js"></script>
     <script src="js/members-data.js"></script>
-    <script src="js/config.js?v=3548737"></script>
+    <script>
+        window.PARLIAMENT_API_URL = window.location.hostname.endsWith('.github.io')
+            ? ''
+            : window.location.origin;
+    </script>
+    <script src="js/config.js?v=5743aa3"></script>
     <script src="js/members-api.js?v=3548737"></script>
     <script src="js/admin.js"></script>
     
