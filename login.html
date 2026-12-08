@@ -265,7 +265,11 @@
             faceStatus.className = 'text-primary small';
 
             try {
-                const response = await fetch(`${PARLIAMENT_API_URL}/verify_face`, {
+                const controller = new AbortController();
+                const timeout = setTimeout(() => controller.abort(), 30000);
+                let response;
+                try {
+                    response = await fetch(`${PARLIAMENT_API_URL}/verify_face`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
@@ -274,8 +278,12 @@
                         profile: {
                             full_name: fullName
                         }
-                    })
-                });
+                    }),
+                    signal: controller.signal
+                    });
+                } finally {
+                    clearTimeout(timeout);
+                }
                 const result = await response.json().catch(() => null);
                 if (!response.ok) {
                     throw new Error(result?.message || `رفض الخادم الطلب (HTTP ${response.status}).`);
@@ -315,9 +323,13 @@
                     throw new Error(result.message || 'تعذر التحقق من الوجه.');
                 }
             } catch (error) {
-                faceStatus.innerText = error instanceof TypeError
-                    ? 'تعذر الاتصال بخادم التحقق. تأكد من تشغيل الخادم، وفتح الموقع عبر localhost أو HTTPS، وإضافة عنوانه إلى PARLIAMENT_ALLOWED_ORIGINS.'
-                    : error.message;
+                if (error.name === 'AbortError') {
+                    faceStatus.innerText = 'استغرق التحقق وقتاً أطول من المعتاد. لم يتم تأكيد الهوية؛ حاول مجدداً.';
+                } else if (error instanceof TypeError) {
+                    faceStatus.innerText = 'خدمة التحقق غير متاحة حاليًا على عنوان هذا الموقع.';
+                } else {
+                    faceStatus.innerText = error.message;
+                }
                 faceStatus.className = 'text-danger small';
                 checkVerificationServer();
             } finally {
@@ -469,8 +481,17 @@
         faceStatus.innerText = 'وافق على استخدام الكاميرا، ثم اضغط «تشغيل الكاميرا».';
 
         async function checkVerificationServer() {
+            if (!PARLIAMENT_API_URL) {
+                serverStatus.className = 'alert alert-warning py-2 small text-start';
+                serverStatus.innerText = 'خدمة التحقق الديناميكية غير مفعلة على نسخة GitHub Pages. تظهر واجهة العرض فقط.';
+                startFaceButton.disabled = true;
+                startFaceButton.textContent = 'خدمة التحقق غير متاحة';
+                submitFaceButton.disabled = true;
+                sendFaceReviewButton.disabled = true;
+                return;
+            }
             const controller = new AbortController();
-            const timeout = setTimeout(() => controller.abort(), 4000);
+            const timeout = setTimeout(() => controller.abort(), 8000);
             serverStatus.className = 'alert alert-secondary py-2 small text-start';
             serverStatus.innerText = 'جارٍ فحص اتصال خادم التحقق...';
             try {
@@ -487,8 +508,8 @@
             } catch (error) {
                 serverStatus.className = 'alert alert-danger py-2 small text-start';
                 serverStatus.innerText = error.name === 'AbortError'
-                    ? 'انتهت مهلة الاتصال بخادم التحقق. تأكد من تشغيله على العنوان المضبوط.'
-                    : 'خادم التحقق غير متاح أو أن عنوان الصفحة غير مسموح في PARLIAMENT_ALLOWED_ORIGINS.';
+                    ? 'خادم التحقق يستجيب ببطء. سيُعاد المحاولة عند طلب التحقق.'
+                    : 'خادم التحقق غير متاح حاليًا أو أن عنوان الصفحة غير مسموح.';
             } finally {
                 clearTimeout(timeout);
             }

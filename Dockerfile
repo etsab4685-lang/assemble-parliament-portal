@@ -32,6 +32,9 @@ COPY --from=builder /install/usr/local /usr/local
 
 WORKDIR /app
 COPY db_config.py face_auth_service.py parliament_auth.py parliament_documents.py parliament_members.py start_server.py wsgi.py ./
+COPY ./*.html ./*.css ./
+COPY ./js ./js
+COPY ./img ./img
 
 RUN useradd --system --uid 10001 --create-home app \
     && mkdir -p /data \

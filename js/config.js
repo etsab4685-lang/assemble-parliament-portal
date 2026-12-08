@@ -1,6 +1,8 @@
-// يمكن استبدال عنوان الواجهة عند النشر خلف خادم وسيط.
+// يخدم النشر الديناميكي واجهات الموقع والـ API من الأصل نفسه.
+// يمكن تعيين عنوان خارجي قبل تحميل هذا الملف عند وجود خادم API منفصل.
 window.PARLIAMENT_API_URL = window.PARLIAMENT_API_URL || (() => {
-    const protocol = window.location.protocol === 'https:' ? 'https:' : 'http:';
-    const host = window.location.hostname || 'localhost';
-    return `${protocol}//${host}:5000`;
+    if (window.location.hostname.endsWith('.github.io')) {
+        return '';
+    }
+    return window.location.origin;
 })();
