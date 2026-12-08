@@ -1,0 +1,64 @@
+services:
+  - type: web
+    name: assemble-parliament-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DB_HOST
+        fromService:
+          name: assemble-parliament-db
+          type: pserv
+          property: host
+      - key: DB_PORT
+        value: "3306"
+      - key: DB_NAME
+        value: assemble_db
+      - key: DB_USER
+        value: parliament_app
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_ROOT_PASSWORD
+        sync: false
+      - key: APP_SECRET_KEY
+        generateValue: true
+      - key: PARLIAMENT_ALLOWED_ORIGINS
+        value: https://etsab4685-lang.github.io
+      - key: SITE_PUBLIC_URL
+        value: https://etsab4685-lang.github.io/assemble-parliament-portal/
+      - key: PARLIAMENT_ADMIN_USERNAME
+        value: admin
+      - key: PARLIAMENT_ADMIN_PASSWORD
+        sync: false
+      - key: PARLIAMENT_EDITOR_USERNAME
+        value: editor
+      - key: PARLIAMENT_EDITOR_PASSWORD
+        sync: false
+      - key: PARLIAMENT_SESSION_IDLE_MINUTES
+        value: "120"
+      - key: PARLIAMENT_BIND_HOST
+        value: "0.0.0.0"
+
+  - type: pserv
+    name: assemble-parliament-db
+    runtime: image
+    image:
+      url: mysql:8.4
+    plan: starter
+    disk:
+      name: assemble-mysql-data
+      mountPath: /var/lib/mysql
+      sizeGB: 1
+    envVars:
+      - key: MYSQL_DATABASE
+        value: assemble_db
+      - key: MYSQL_USER
+        value: parliament_app
+      - key: MYSQL_PASSWORD
+        sync: false
+      - key: MYSQL_ROOT_PASSWORD
+        sync: false
